@@ -7,7 +7,7 @@
 <meta name="description" content="سوقنا في جميع الولايات: بيعي واشري وخلصي نقدا عند الاستلام.">
 <meta property="og:title" content="سوقنا · Soukna">
 <meta property="og:description" content="ملحفات وحوايج للبيع في جميع الولايات. الدفع نقدا عند الاستلام.">
-<meta property="og:image" content="https://rdxiifgdqxuofqiqbtol.supabase.co/storage/v1/object/public/product-photos/site/portada.jpg">
+<meta property="og:image" content="img/portada.jpg">
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f7f1e8;color:#26332e;padding-bottom:86px}
 .top{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 8px;max-width:980px;margin:auto}
 .logo{font-size:38px;font-weight:900;color:#0d5c46}.place{color:#68766f;font-size:14px}.badge{background:#b33a2b;color:#fff;border-radius:999px;padding:8px 18px;font-weight:800}
@@ -44,13 +44,13 @@ nav .plus{display:block;background:#0d5c46;color:#fff;width:46px;height:46px;lin
 <body>
 <div class="top"><div><div class="logo">سوقنا</div><div class="place">العيون · السمارة · الداخلة · بوجدور · أوسرد · الرابوني · تندوف</div></div><div class="badge">جديد</div></div>
 <main id="home">
-<div class="hero"><img src="https://rdxiifgdqxuofqiqbtol.supabase.co/storage/v1/object/public/product-photos/site/portada.jpg" alt="سوقنا"><div class="shade"></div><div class="txt">
+<div class="hero"><img src="img/portada.jpg" alt="سوقنا"><div class="shade"></div><div class="txt">
 <h1>اشتري وبِيعي في ولايتك، بدون بنك.</h1>
 <p>احجزي في التطبيق، ثم اختاري: الاستلام من نقطة سوقنا في ولايتك أو التوصيل إلى باب دارك. عايني المنتج وادفعي نقدا عند الاستلام.</p>
 </div></div>
 <div class="pills">
 <span class="pill">💵 الدفع نقدا عند الاستلام</span><span class="pill">🏪 الاستلام من محل معروف</span>
-<span class="pill">🚚 توصيل داخل الولاية بـ4 آلاف دورو</span><span class="pill">👀 عايني قبل أن تدفعي</span>
+<span class="pill">🚚 التوصيل حسب ثمن الطاكسي</span><span class="pill">👀 عايني قبل أن تدفعي</span>
 <span class="pill">⭐ بائعات من ولايتك</span></div>
 <input class="search" id="search" placeholder="ابحثي: ملحفة، حقيبة، ثلاجة، مجوهرات...">
 <div class="cats" id="cats"></div>
@@ -74,7 +74,7 @@ nav .plus{display:block;background:#0d5c46;color:#fff;width:46px;height:46px;lin
 <label for="address">العنوان (إلا بغيتي التوصيل لدارك)</label><input id="address" autocomplete="street-address">
 <div class="total" id="total"></div>
 <button id="order" type="button">احجزي الآن</button><p class="note" id="result"></p>
-<p class="note">التوصيل داخل نفس الولاية: 4 آلاف دورو. بين الولايات: 10 آلاف دورو، والداخلة: 20 آلاف دورو. شوفي الحاجة قبل ما تخلصي.</p>
+<p class="note">ثمن التوصيل لدارك حسب ثمن الطاكسي: داخل نفس الولاية حسب طاكسي الولاية، وبين الولايات حسب طاكسي ما بين الولايات. يخلص للطاكسي عند الاستلام، زيادة على ثمن الحاجة. الداخلة ما فيهاش توصيل: الحاجة تخلى في الرابوني والزبونة تستلمها من الرابوني. شوفي الحاجة قبل ما تخلصي.</p>
 </section>
 
 <section id="sellsec">
@@ -89,12 +89,20 @@ nav .plus{display:block;background:#0d5c46;color:#fff;width:46px;height:46px;lin
 <label for="stitle">اسم الحاجة</label><input id="stitle" placeholder="مثال: ملحفة جديدة، ثلاجة، خاتم ذهب...">
 <label for="sdesc">الوصف</label><textarea id="sdesc" rows="3" placeholder="جديدة ولا ملبوسة؟ اللون؟ الحالة؟"></textarea>
 <label for="sprice">الثمن بألف دورو</label><input id="sprice" inputmode="numeric" placeholder="مثال: 100">
-<label for="sphoto">صورة الحاجة</label><input id="sphoto" type="file" accept="image/*">
+<label for="sphoto">صور الحاجة (من صورة وحدة حتى 10 صور)</label><input id="sphoto" type="file" accept="image/*" multiple>
 <button id="publish" type="button" style="display:block;width:100%;border:0;background:#0d5c46;color:#fff;font-weight:900;padding:16px;border-radius:16px;font-size:19px;margin-top:16px">انشري حاجتي</button>
 <p class="note" id="pubresult"></p>
 </section>
+<section id="reviews"><h2>قيّمي البائعة ⭐</h2>
+<p class="note">إلا حجزتي وشراتي، قيّمي البائعة بكود الطلب ورقم هاتفك. وإلا البائعة ألغت جوج طلبات، التطبيق يعطيها تقييم سلبي تلقائيا.</p>
+<label for="rcode">كود الطلب</label><input id="rcode" placeholder="SK-...">
+<label for="rphone">رقم هاتفك</label><input id="rphone" inputmode="tel">
+<label for="rstars">التقييم</label><select id="rstars"><option value="5">⭐⭐⭐⭐⭐ ممتازة</option><option value="4">⭐⭐⭐⭐ زوينة</option><option value="3">⭐⭐⭐ عادية</option><option value="2">⭐⭐ ضعيفة</option><option value="1">⭐ سيئة</option></select>
+<label for="rcomment">تعليقك</label><textarea id="rcomment" rows="2" placeholder="كيف كانت البائعة؟"></textarea>
+<button id="sendreview" type="button" style="display:block;width:100%;border:0;background:#0d5c46;color:#fff;font-weight:900;padding:16px;border-radius:16px;font-size:19px;margin-top:16px">مشي التقييم</button>
+<p class="note" id="revresult"></p><div id="sellerreviews"></div></section>
 <section id="how"><h2>كيف يعمل؟</h2><p class="note">1. اختاري الحاجة واحجزيها هنا، تتحجز لك في الحين.<br>2. البائعة تشوف الحجز في صفحتها الخاصة وتجيب الحاجة في كيس مكتوب عليه الكود لنقطة الاستلام في ولايتها، أو توصلك لدارك.<br>3. عايني الحاجة وخلصي نقدا عند الاستلام.</p></section>
-<section id="commission"><h2>العمولة</h2><p class="note">العمولة 5% فقط إلا تباعت الحاجة. مثال: حاجة بـ100 ألف دورو، البائعة تقبض 95 ألف دورو. التوصيل داخل نفس الولاية 4 آلاف دورو، بين الولايات 10 آلاف دورو، والداخلة 20 آلاف دورو.</p></section>
+<section id="commission"><h2>العمولة</h2><p class="note">العمولة 5% فقط إلا تباعت الحاجة. مثال: حاجة بـ100 ألف دورو، البائعة تقبض 95 ألف دورو. ثمن التوصيل حسب ثمن الطاكسي داخل الولاية ولا بين الولايات، ويخلص للطاكسي عند الاستلام.</p></section>
 </main>
 <nav>
 <a href="#home">🏠<br>الرئيسية</a>
@@ -107,32 +115,25 @@ const WA='34604825045';
 const SUPABASE_URL='https://rdxiifgdqxuofqiqbtol.supabase.co';
 const SUPABASE_KEY='sb_publishable_yKXAFn_NLAaLumpNvJ_rwg_JT7Hyw5E';
 let products=[
-{code:'LAY-001',name:'ملحفة عنابية وزرقاء وبنفسجية',state:'ملحفة من الشگة ملبوسة الا مدة اسوايع، ازوينة انيقة و اتحفل ما شاء الله لا اتفوتك',price:40,img:'https://rdxiifgdqxuofqiqbtol.supabase.co/storage/v1/object/public/product-photos/site/melahfa-1.jpg',status:'available',wilaya:'العيون'},
-{code:'LAY-002',name:'ملحفة زرقاء فاتحة مخططة',state:'ملحفة من السليكً انيقة و رائعة فالليل ملبوسة مرات غير مزالت الا اتحفل',price:20,img:'https://rdxiifgdqxuofqiqbtol.supabase.co/storage/v1/object/public/product-photos/site/melahfa-2.jpg',status:'available',wilaya:'العيون'},
-{code:'LAY-003',name:'ملحفة ملونة داكنة',state:'ملحفة من لخياطة ملبوسة اثلت مرات ازوينة حتا و لبيقة و فاخرة گومها گاظ غير لعدتي باغية انگوميهالك ولا اتگوميها عندك و ننقس عنك 20 الف دورو',price:140,img:'https://rdxiifgdqxuofqiqbtol.supabase.co/storage/v1/object/public/product-photos/site/melahfa-3.jpg',status:'available',wilaya:'العيون'},
-{code:'LAY-004',name:'ملحفة خضراء وبنفسجية وذهبية',state:'ملحفة من اخياطة النجيمة ملبوسة اثلت مرات ازوينة حتا و لبيقة و فاخرة گومها گاظ غير لعدتي باغية انگوميهالك ولا اتگوميها عندك و ننقس عنك 20 الف دورو',price:140,img:'https://rdxiifgdqxuofqiqbtol.supabase.co/storage/v1/object/public/product-photos/site/melahfa-4.jpg',status:'available',wilaya:'العيون'},
-{code:'LAY-005',name:'ملحفة جديدة فخمة',state:'ملحفة من لخياطة جديدة انيقة فخمة و راقية الا اشري و البسي و ابرزي اب اخيار الاوان',price:300,img:'https://rdxiifgdqxuofqiqbtol.supabase.co/storage/v1/object/public/product-photos/site/melahfa-5.jpg',status:'available',wilaya:'العيون'}
+{code:'LAY-001',name:'ملحفة عنابية وزرقاء وبنفسجية',state:'ملحفة من الشگة ملبوسة الا مدة اسوايع، ازوينة انيقة و اتحفل ما شاء الله لا اتفوتك',price:40,img:'img/melahfa-1.jpg',status:'available',wilaya:'العيون'},
+{code:'LAY-002',name:'ملحفة زرقاء فاتحة مخططة',state:'ملحفة من السليكً انيقة و رائعة فالليل ملبوسة مرات غير مزالت الا اتحفل',price:20,img:'img/melahfa-2.jpg',status:'available',wilaya:'العيون'},
+{code:'LAY-003',name:'ملحفة ملونة داكنة',state:'ملحفة من لخياطة ملبوسة اثلت مرات ازوينة حتا و لبيقة و فاخرة گومها گاظ غير لعدتي باغية انگوميهالك ولا اتگوميها عندك و ننقس عنك 20 الف دورو',price:140,img:'img/melahfa-3.jpg',status:'available',wilaya:'العيون'},
+{code:'LAY-004',name:'ملحفة خضراء وبنفسجية وذهبية',state:'ملحفة من اخياطة النجيمة ملبوسة اثلت مرات ازوينة حتا و لبيقة و فاخرة گومها گاظ غير لعدتي باغية انگوميهالك ولا اتگوميها عندك و ننقس عنك 20 الف دورو',price:140,img:'img/melahfa-4.jpg',status:'available',wilaya:'العيون'},
+{code:'LAY-005',name:'ملحفة جديدة فخمة',state:'ملحفة من لخياطة جديدة انيقة فخمة و راقية الا اشري و البسي و ابرزي اب اخيار الاوان',price:300,img:'img/melahfa-5.jpg',status:'available',wilaya:'العيون'}
 ];
 let selected=products[0];
 let cat='الكل';
 const CATS=['الكل','ملحفات','ملابس','حقائب','أحذية','أطفال','أجهزة كهربائية','مجوهرات','أشياء المنزل','جمال'];
 const fmt=n=>n+' ألف دورو';
-function transport(){
- const home=document.querySelector('input[name=delivery]:checked').value==='home';
- if(!home)return 0;
- const w=document.getElementById('wilaya').value;
- if(w===selected.wilaya)return 4;
- if(w==='الداخلة'||selected.wilaya==='الداخلة')return 20;
- return 10;
-}
+function transport(){return 0;}
 function render(){
  document.getElementById('cats').innerHTML=CATS.map(c=>`<button class="cat ${c===cat?'on':''}" onclick="setCat('${c}')">${c}</button>`).join('');
  const q=(document.getElementById('search').value||'').trim();
  const list=products.map((p,i)=>({p,i})).filter(({p})=>(cat==='الكل'||(p.category||'ملحفات')===cat)&&(!q||(p.name+' '+p.state).includes(q)));
  document.getElementById('products').innerHTML=list.length?list.map(({p,i})=>`
- <article class="card"><img src="${p.img}" alt="${p.name}"><div class="pad">
+ <article class="card"><div style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory">${(p.imgs||[p.img]).map(u=>`<img src="${u}" alt="${p.name}" style="min-width:100%;scroll-snap-align:start">`).join('')}</div><div class="pad">
  <div class="code">${p.code} · ${p.wilaya}</div><h3>${p.name}</h3><p>${p.state}</p>
- <p class="price">${fmt(p.price)}</p>
+ <p class="price">${fmt(p.price)}</p>${p.rcount?`<p class="note">⭐ ${p.rating} (${p.rcount} تقييم للبائعة) <a href="#reviews" onclick="showReviews(\'${p.seller_key}\')">شوفي التقييمات</a></p>`:'<p class="note">⭐ البائعة ما عندها حتى تقييم دابا</p>'}${(p.imgs&&p.imgs.length>1)?`<p class="note">📷 ${p.imgs.length} صور — اسحبي الصورة</p>`:''}
  ${p.status==='available'?`<button class="buy" onclick="choose(${i})">احجزي هذه</button>`:`<button class="buy" disabled style="background:#ddd;color:#666">محجوزة</button>`}
  </div></article>`).join(''):'<div class="empty">ما كاين حتى حاجة في هذه الفئة دابا. قريبا إن شاء الله.</div>';
  const first=products.find(p=>p.status==='available');
@@ -146,20 +147,24 @@ function update(){
  const pickupRadio=document.querySelector('input[name=delivery][value=pickup]');
  const homeRadio=document.querySelector('input[name=delivery][value=home]');
  const sameWilaya=buyerWilaya===selected.wilaya;
- pickupRadio.disabled=!sameWilaya;
- if(!sameWilaya) homeRadio.checked=true;
+ const dajla=buyerWilaya==='الداخلة';
+ pickupRadio.disabled=!sameWilaya && !dajla;
+ homeRadio.disabled=dajla;
+ if(dajla) pickupRadio.checked=true;
+ else if(!sameWilaya) homeRadio.checked=true;
  const t=transport(), total=Number(selected.price)+t;
  const home=document.querySelector('input[name=delivery]:checked').value==='home';
  document.getElementById('chosen').textContent='اخترتِ: '+selected.name+' ('+selected.code+') — '+selected.state;
- document.getElementById('pickupLabel').textContent=!sameWilaya?'الاستلام المجاني غير ممكن من ولاية أخرى، التوصيل لدارك':selected.wilaya==='العيون'?'نستلمها من محل اقزومال، العيون الگلتة على الشارع الرسمي — مجانا':selected.wilaya==='السمارة'?'نستلمها من نقطة سوقنا: السمارة تفاريتي حي 4 قرب الادارة — مجانا':'نستلمها من نقطة سوقنا في '+selected.wilaya+' — مجانا';
- document.getElementById('total').textContent='المجموع: '+fmt(total)+(home?' (فيه التوصيل '+fmt(t)+')':'');
+ document.getElementById('pickupLabel').textContent=dajla?'الداخلة ما فيهاش توصيل: الحاجة تخلى في الرابوني وتستلميها من الرابوني':!sameWilaya?'الاستلام المجاني غير ممكن من ولاية أخرى، التوصيل لدارك':selected.wilaya==='العيون'?'نستلمها من محل اقزومال، العيون الگلتة على الشارع الرسمي — مجانا':selected.wilaya==='السمارة'?'نستلمها من نقطة سوقنا: السمارة تفاريتي حي 4 قرب الادارة — مجانا':'نستلمها من نقطة سوقنا في '+selected.wilaya+' — مجانا';
+ document.getElementById('total').textContent='ثمن الحاجة: '+fmt(total)+(home?' + ثمن الطاكسي عند الاستلام (حسب طاكسي '+(sameWilaya?'داخل الولاية':'بين الولايات')+')':'');
 }
 async function loadProducts(){
  try{
-  const r=await fetch(SUPABASE_URL+'/rest/v1/products?select=code,name,state,price_alaf,wilaya,image_url,status,category&order=created_at.desc',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});
+  const r=await fetch(SUPABASE_URL+'/rest/v1/products?select=code,name,state,price_alaf,wilaya,image_url,image_urls,seller_key,status,category&order=created_at.desc',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});
   if(!r.ok) throw new Error('load');
   const rows=await r.json();
-  if(rows.length) products=rows.map(x=>({code:x.code,name:x.name,state:x.state,price:Number(x.price_alaf),wilaya:x.wilaya,img:x.image_url,status:x.status,category:x.category||'ملحفات'}));
+  if(rows.length) products=rows.map(x=>({code:x.code,name:x.name,state:x.state,price:Number(x.price_alaf),wilaya:x.wilaya,img:x.image_url,imgs:(x.image_urls&&x.image_urls.length?x.image_urls:[x.image_url]),seller_key:x.seller_key,status:x.status,category:x.category||'ملحفات'}));
+  try{const rr=await fetch(SUPABASE_URL+'/rest/v1/rpc/get_seller_ratings',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:'{}'}); if(rr.ok){const ratings=await rr.json(); products.forEach(p=>{const m=ratings.find(r=>r.seller_key===p.seller_key); if(m){p.rating=Number(m.avg_stars);p.rcount=Number(m.review_count);}});}}catch(e){}
  }catch(e){}
  render();
 }
@@ -176,7 +181,7 @@ async function reserve(){
   const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/reserve_product',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_product_code:selected.code,p_buyer_name:name,p_buyer_phone:phone,p_buyer_wilaya:wilaya,p_delivery_type:delivery,p_address:address})});
   const data=await r.json();
   if(!r.ok) throw new Error(data.message||'reserve');
-  result.innerHTML='✅ تحجزت لك! كود الطلب: <b>'+data.order_code+'</b><br>المجموع: '+fmt(data.total_alaf)+' نقدا عند الاستلام.';
+  result.innerHTML='✅ تحجزت لك! كود الطلب: <b>'+data.order_code+'</b><br>ثمن الحاجة: '+fmt(data.total_alaf)+' نقدا عند الاستلام'+(delivery==='home'?' + ثمن الطاكسي حسب ثمن الطاكسي.':'.')+'<br>من بعد، قيّمي البائعة في قسم التقييم بهاد الكود.';
   await loadProducts();
  }catch(e){
   result.textContent='هذه الحاجة تحجزت قبل أو وقع مشكل. اختاري حاجة أخرى أو مشيلنا واتساب.';
@@ -197,18 +202,22 @@ async function shrink(file){
 async function publish(){
  const g=id=>document.getElementById(id).value.trim();
  const res=document.getElementById('pubresult');
- const file=document.getElementById('sphoto').files[0];
- if(!g('sname')||!g('sphone')||!g('stitle')||!g('sprice')||!file){res.textContent='عمري اسمك ورقمك واسم الحاجة والثمن، واختاري صورة.';return;}
+ const files=[...document.getElementById('sphoto').files].slice(0,10); const file=files[0];
+ if(!g('sname')||!g('sphone')||!g('stitle')||!g('sprice')||!file){res.textContent='عمري اسمك ورقمك واسم الحاجة والثمن، واختاري من صورة وحدة حتى 10 صور.';return;}
  const btn=document.getElementById('publish');btn.disabled=true;btn.textContent='جاري النشر...';
  try{
-  const blob=await shrink(file);
-  const fname=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
-  const up=await fetch(SUPABASE_URL+'/storage/v1/object/product-photos/'+fname,{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'image/jpeg'},body:blob});
-  if(!up.ok) throw new Error('upload');
-  const img=SUPABASE_URL+'/storage/v1/object/public/product-photos/'+fname;
-  const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/publish_product',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_seller_name:g('sname'),p_seller_phone:g('sphone'),p_wilaya:g('swilaya'),p_category:g('scat'),p_title:g('stitle'),p_description:g('sdesc'),p_price_alaf:Number(g('sprice')),p_image_url:img})});
+  const imgs=[];
+  for(const f of files){
+   const blob=await shrink(f);
+   const fname=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
+   const up=await fetch(SUPABASE_URL+'/storage/v1/object/product-photos/'+fname,{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'image/jpeg'},body:blob});
+   if(!up.ok) throw new Error('upload');
+   imgs.push(SUPABASE_URL+'/storage/v1/object/public/product-photos/'+fname);
+  }
+  const img=imgs[0];
+  const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/publish_product',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_seller_name:g('sname'),p_seller_phone:g('sphone'),p_wilaya:g('swilaya'),p_category:g('scat'),p_title:g('stitle'),p_description:g('sdesc'),p_price_alaf:Number(g('sprice')),p_image_url:img,p_image_urls:imgs})});
   const data=await r.json(); if(!r.ok) throw new Error(data.message||'publish');
-  const panel=location.origin+'/vendedora.html?t='+data.panel_token;
+  const panel=new URL('vendedora.html?t='+data.panel_token,location.href).href;
   const wa='https://wa.me/'+g('sphone').replace(/\D/g,'')+'?text='+encodeURIComponent('هذه صفحتي الخاصة في سوقنا باش نشوف الحجوزات، ما نشاركهاش مع حتى واحد: '+panel);
   res.innerHTML='✅ تنشرت حاجتك! الكود: <b>'+data.product_code+'</b><br>هذه صفحتك الخاصة باش تشوفي الحجوزات، احفظيها وما تشاركيهاش: <a href="'+panel+'">'+panel+'</a><br><a href="'+wa+'" target="_top" style="display:inline-block;margin-top:10px;background:#25d366;color:#fff;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:bold">احفظيها في واتساب ديالك</a>';
   cat=g('scat'); await loadProducts();
@@ -217,6 +226,21 @@ async function publish(){
  finally{btn.disabled=false;btn.textContent='انشري حاجتي';}
 }
 document.getElementById('publish').addEventListener('click',publish);
+async function showReviews(key){
+ const box=document.getElementById('sellerreviews'); box.innerHTML='جاري تحميل التقييمات...';
+ try{const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/get_seller_reviews',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_seller_key:key})});
+ const rows=await r.json(); box.innerHTML=rows.length?rows.map(x=>'<p class="note">'+'⭐'.repeat(x.stars)+' '+x.comment+'</p>').join(''):'<p class="note">ما كاين حتى تقييم.</p>';}
+ catch(e){box.innerHTML='';}
+}
+async function sendReview(){
+ const res=document.getElementById('revresult');
+ const body={p_order_code:document.getElementById('rcode').value.trim(),p_buyer_phone:document.getElementById('rphone').value.trim(),p_stars:Number(document.getElementById('rstars').value),p_comment:document.getElementById('rcomment').value.trim()};
+ if(!body.p_order_code||!body.p_buyer_phone){res.textContent='اكتبي كود الطلب ورقم هاتفك.';return;}
+ try{const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/submit_seller_review',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+ if(!r.ok) throw new Error('review'); res.textContent='✅ شكرا! تنشر تقييمك للبائعة.'; loadProducts();}
+ catch(e){res.textContent='ما مشاش التقييم. تأكدي من كود الطلب ورقم الهاتف.';}
+}
+document.getElementById('sendreview').addEventListener('click',sendReview);
 loadProducts();
 </script>
 </body>

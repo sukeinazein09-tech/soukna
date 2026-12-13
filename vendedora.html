@@ -42,11 +42,17 @@ async function load(){
       <p>${esc(o.product_name)} — ${esc(o.price_alaf)} ألف دورو</p>
       <p>كود الطلب: <b>${esc(o.order_code)}</b></p>
       <p>الزبونة في: ${esc(o.buyer_wilaya)} · ${o.delivery_type==='pickup'?'تستلمها من نقطة الاستلام':'توصيل لدارها'}</p>
-      <p>المجموع نقدا: <b>${esc(o.total_alaf)} ألف دورو</b></p>
-      <p><span class="badge">${esc(o.status)}</span></p>
+      <p>ثمن الحاجة نقدا: <b>${esc(o.total_alaf)} ألف دورو</b>${o.delivery_type==='home'?' + ثمن الطاكسي حسب ثمن الطاكسي':''}</p>
+      <p><span class="badge">${esc(o.status)}</span></p>${o.status==='reserved'?`<button type="button" onclick="cancelOrder('${esc(o.order_code)}')" style="background:#a33">إلغاء الطلب</button><p class="note">إلا ألغيتِ جوج طلبات، التطبيق يعطيك تقييم سلبي تلقائيا.</p>`:''}
       <p class="note">مشي الحاجة في كيس مكتوب عليه الكود ${esc(o.product_code)} واسمك ورقمك، وخليها في نقطة الاستلام في ولايتك.</p>
     </div>`).join('');
   }catch(e){list.innerHTML='<p class="note">ما قدرنا نجيبو الطلبات. جربي مرة أخرى.</p>'}
+}
+async function cancelOrder(code){
+ if(!confirm('متأكدة تبغي تلغي هاد الطلب؟')) return;
+ try{const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/seller_cancel_order',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:token,p_order_code:code})});
+ if(!r.ok) throw new Error('cancel'); const d=await r.json(); alert('تلغى الطلب. عدد الإلغاءات: '+d.cancellations); load();}
+ catch(e){alert('ما قدرنا نلغيو الطلب. جربي مرة أخرى.');}
 }
 document.getElementById('refresh').addEventListener('click',load);
 load();
