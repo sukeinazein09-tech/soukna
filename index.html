@@ -71,6 +71,7 @@ nav .plus{display:block;background:#0d5c46;color:#fff;width:46px;height:46px;lin
 <label class="radio"><input type="radio" name="delivery" value="home"> توصلني لداري — الدفع نقدا عند الاستلام</label>
 <label for="name">اسمك</label><input id="name" autocomplete="name">
 <label for="phone">رقم هاتفك</label><input id="phone" inputmode="tel" autocomplete="tel">
+<label for="area">الحي / المنطقة (للتوصيل)</label><input id="area" placeholder="مثال: حي... قرب...">
 <label for="address">العنوان (إلا بغيتي التوصيل لدارك)</label><input id="address" autocomplete="street-address">
 <div class="total" id="total"></div>
 <button id="order" type="button">احجزي الآن</button><p class="note" id="result"></p>
@@ -88,6 +89,8 @@ nav .plus{display:block;background:#0d5c46;color:#fff;width:46px;height:46px;lin
 <select id="scat"><option>ملحفات</option><option>ملابس</option><option>حقائب</option><option>أحذية</option><option>أطفال</option><option>أجهزة كهربائية</option><option>مجوهرات</option><option>أشياء المنزل</option><option>جمال</option></select>
 <label for="stitle">اسم الحاجة</label><input id="stitle" placeholder="مثال: ملحفة جديدة، ثلاجة، خاتم ذهب...">
 <label for="sdesc">الوصف</label><textarea id="sdesc" rows="3" placeholder="جديدة ولا ملبوسة؟ اللون؟ الحالة؟"></textarea>
+<label for="sarea">حيك / منطقتك</label><input id="sarea" placeholder="مثال: حي... قرب...">
+<label for="shandover">كيف توصلي الحاجة؟</label><select id="shandover"><option value="point">نخليها في نقطة سوقنا</option><option value="collect">الطاكسي يجي ياخذها من عندي (بين الولايات)</option></select>
 <label for="sprice">الثمن بألف دورو</label><input id="sprice" inputmode="numeric" placeholder="مثال: 100">
 <label for="sphoto">صور الحاجة (من صورة وحدة حتى 10 صور)</label><input id="sphoto" type="file" accept="image/*" multiple>
 <button id="publish" type="button" style="display:block;width:100%;border:0;background:#0d5c46;color:#fff;font-weight:900;padding:16px;border-radius:16px;font-size:19px;margin-top:16px">انشري حاجتي</button>
@@ -112,6 +115,7 @@ nav .plus{display:block;background:#0d5c46;color:#fff;width:46px;height:46px;lin
 </nav>
 <script>
 const WA='34604825045';
+const DRIVER_WA='213672564497';
 const SUPABASE_URL='https://rdxiifgdqxuofqiqbtol.supabase.co';
 const SUPABASE_KEY='sb_publishable_yKXAFn_NLAaLumpNvJ_rwg_JT7Hyw5E';
 let products=[
@@ -178,10 +182,15 @@ async function reserve(){
  if(!name||!phone){result.textContent='اكتبي اسمك ورقم هاتفك باش نحجزو لك.';return;}
  const btn=document.getElementById('order'); btn.disabled=true; btn.textContent='جاري الحجز...';
  try{
-  const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/reserve_product',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_product_code:selected.code,p_buyer_name:name,p_buyer_phone:phone,p_buyer_wilaya:wilaya,p_delivery_type:delivery,p_address:address})});
+  const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/reserve_product',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_product_code:selected.code,p_buyer_name:name,p_buyer_phone:phone,p_buyer_wilaya:wilaya,p_delivery_type:delivery,p_address:address,p_buyer_area:document.getElementById('area').value.trim()})});
   const data=await r.json();
   if(!r.ok) throw new Error(data.message||'reserve');
-  result.innerHTML='✅ تحجزت لك! كود الطلب: <b>'+data.order_code+'</b><br>ثمن الحاجة: '+fmt(data.total_alaf)+' نقدا عند الاستلام'+(delivery==='home'?' + ثمن الطاكسي حسب ثمن الطاكسي.':'.')+'<br>من بعد، قيّمي البائعة في قسم التقييم بهاد الكود.';
+  let driverBtn='';
+  if(delivery==='home' && wilaya!==selected.wilaya){
+   const msg='سلام أحمد، عندي توصيل سوقنا بين الولايات.\nكود الطلب: '+data.order_code+'\nالحاجة: '+selected.name+' ('+selected.code+')\nمن: '+selected.wilaya+'\nإلى: '+wilaya+'\nاسمي: '+name+'\nرقمي: '+phone+'\nالحي/المنطقة: '+document.getElementById('area').value.trim()+'\nالعنوان: '+address+'\nنتافقو فين تستلم الحاجة وفين توصلها لي، وثمن الطاكسي.';
+   driverBtn='<br><a href="https://wa.me/'+DRIVER_WA+'?text='+encodeURIComponent(msg)+'" target="_top" style="display:inline-block;margin-top:10px;background:#25d366;color:#fff;padding:14px 20px;border-radius:12px;text-decoration:none;font-weight:bold">🚕 مشي إشعار لأحمد الطاكسي</a><br>اضغطي الزر باش يوصل الإشعار لأحمد وتتافقو على الاستلام.';
+  }
+  result.innerHTML='✅ تحجزت لك! كود الطلب: <b>'+data.order_code+'</b><br>ثمن الحاجة: '+fmt(data.total_alaf)+' نقدا عند الاستلام'+(delivery==='home'?' + ثمن الطاكسي حسب ثمن الطاكسي.':'.')+driverBtn+'<br>من بعد، قيّمي البائعة في قسم التقييم بهاد الكود.';
   await loadProducts();
  }catch(e){
   result.textContent='هذه الحاجة تحجزت قبل أو وقع مشكل. اختاري حاجة أخرى أو مشيلنا واتساب.';
@@ -215,7 +224,7 @@ async function publish(){
    imgs.push(SUPABASE_URL+'/storage/v1/object/public/product-photos/'+fname);
   }
   const img=imgs[0];
-  const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/publish_product',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_seller_name:g('sname'),p_seller_phone:g('sphone'),p_wilaya:g('swilaya'),p_category:g('scat'),p_title:g('stitle'),p_description:g('sdesc'),p_price_alaf:Number(g('sprice')),p_image_url:img,p_image_urls:imgs})});
+  const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/publish_product',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_seller_name:g('sname'),p_seller_phone:g('sphone'),p_wilaya:g('swilaya'),p_category:g('scat'),p_title:g('stitle'),p_description:g('sdesc'),p_price_alaf:Number(g('sprice')),p_image_url:img,p_image_urls:imgs,p_seller_area:g('sarea'),p_seller_handover:g('shandover')})});
   const data=await r.json(); if(!r.ok) throw new Error(data.message||'publish');
   const panel=new URL('vendedora.html?t='+data.panel_token,location.href).href;
   const wa='https://wa.me/'+g('sphone').replace(/\D/g,'')+'?text='+encodeURIComponent('هذه صفحتي الخاصة في سوقنا باش نشوف الحجوزات، ما نشاركهاش مع حتى واحد: '+panel);

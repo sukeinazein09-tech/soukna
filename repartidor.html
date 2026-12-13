@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>سوقنا · لوحة أحمد الطاكسي</title>
+<style>body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#faf6ef;color:#3d2c1e;margin:0;padding:20px}main{max-width:640px;margin:auto}h1{color:#7a4a21;font-size:26px}.card{background:#fff;border:1px solid #e8dcc8;border-radius:16px;padding:16px;margin:14px 0}.big{font-size:20px;font-weight:700}.note{color:#7a6a55}button{background:#7a4a21;color:#fff;border:0;border-radius:12px;padding:12px 20px;font-size:17px}.badge{display:inline-block;background:#f3e5c8;border-radius:999px;padding:3px 12px}</style></head>
+<body><main><h1>سوقنا · توصيل بين الولايات 🚕</h1>
+<p class="note">سلام أحمد. هنا تشوف طلبات التوصيل بين الولايات مرتبة حسب الولاية والحي، باش تعمل ruta وحدة: تستلم وتوصل. احفظ هذا الرابط ولا تشاركه.</p>
+<button id="refresh" type="button">تحديث</button><div id="list"><p class="note">جاري التحميل…</p></div></main>
+<script>
+const SUPABASE_URL='https://rdxiifgdqxuofqiqbtol.supabase.co';
+const SUPABASE_KEY='sb_publishable_yKXAFn_NLAaLumpNvJ_rwg_JT7Hyw5E';
+const token=new URLSearchParams(location.search).get('t')||'';
+const list=document.getElementById('list');
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function load(){
+ if(!token){list.innerHTML='<p class="note">هذا الرابط ناقص.</p>';return}
+ try{
+  const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/get_driver_orders',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:token})});
+  if(!r.ok) throw new Error('bad');
+  const rows=await r.json();
+  if(!rows.length){list.innerHTML='<div class="card"><p class="big">ما كاين حتى توصيل بين الولايات دابا.</p></div>';return}
+  list.innerHTML=rows.map(o=>`<div class="card">
+   <p class="big">🚕 ${esc(o.from_wilaya)} ← ${esc(o.buyer_wilaya)}</p>
+   <p>${esc(o.product_name)} (${esc(o.product_code)}) — ${esc(o.price_alaf)} ألف دورو + ثمن الطاكسي</p>
+   <p>كود الطلب: <b>${esc(o.order_code)}</b></p>
+   <p><b>الاستلام:</b> ${o.seller_handover==='collect'?'من عند البائعة':'من نقطة سوقنا'} · ${esc(o.seller_name||'')} · ${esc(o.seller_phone||'')} · ${esc(o.seller_area||'')}</p>
+   <p><b>التوصيل:</b> ${esc(o.buyer_name)} · ${esc(o.buyer_phone)} · ${esc(o.buyer_area||'')} ${esc(o.address||'')}</p>
+   <p><span class="badge">${esc(o.status)}</span></p></div>`).join('');
+ }catch(e){list.innerHTML='<p class="note">ما قدرنا نجيبو الطلبات. جرب مرة أخرى.</p>'}
+}
+document.getElementById('refresh').addEventListener('click',load);load();
+</script></body></html>
