@@ -78,6 +78,18 @@ nav .plus{display:block;background:#0d5c46;color:#fff;width:46px;height:46px;lin
 <p class="note">ثمن التوصيل لدارك حسب ثمن الطاكسي: داخل نفس الولاية حسب طاكسي الولاية، وبين الولايات حسب طاكسي ما بين الولايات. يخلص للطاكسي عند الاستلام، زيادة على ثمن الحاجة. الداخلة ما فيهاش توصيل: الحاجة تخلى في الرابوني والزبونة تستلمها من الرابوني. شوفي الحاجة قبل ما تخلصي.</p>
 </section>
 
+<section id="offersec">
+<h2>راسلي البائعة ولا اعرضي ثمن 💬</h2>
+<div id="offerchosen" class="note">اختاري حاجة من الأعلى بالزر «راسلي البائعة / اعرضي ثمن».</div>
+<label for="oname">اسمك</label><input id="oname" autocomplete="name">
+<label for="ophone">رقم هاتفك</label><input id="ophone" inputmode="tel" autocomplete="tel">
+<label for="owilaya">ولايتك</label><select id="owilaya"><option>العيون</option><option>السمارة</option><option>الداخلة</option><option>بوجدور</option><option>أوسرد</option><option>الرابوني</option><option>تندوف</option></select>
+<label for="oprice">عرضك بألف دورو (إلا بغيتي تعرضي ثمن، ولا خليه خاوي للسؤال)</label><input id="oprice" inputmode="numeric" placeholder="مثال: 80">
+<label for="omsg">رسالتك للبائعة</label><textarea id="omsg" rows="3" placeholder="سلام، نبغي نسقسيك على..."></textarea>
+<button id="sendoffer" type="button" style="display:block;width:100%;border:0;background:#0d5c46;color:#fff;font-weight:900;padding:16px;border-radius:16px;font-size:19px;margin-top:16px">مشي الرسالة / العرض</button>
+<p class="note" id="offerresult"></p>
+<p class="note">رقمك ما يظهرش للناس. البائعة تجاوبك في رابط خاص يظهر لك هنا، احفظيه. إلا قبلت عرضك، الحاجة تتحجز لك بثمن العرض والخلاص نقدا عند الاستلام.</p>
+</section>
 <section id="sellsec">
 <h2>بغيتي تبيعي؟ انشري حاجتك بنفسك</h2>
 <p class="note">عمري هاد المعلومات وصورتك، وحاجتك تظهر في سوقنا في الحين. إلا تباعت، تقبضي فظتك نقدا. العمولة 5% غير إلا تباعت. رقم هاتفك ما يظهرش للناس.</p>
@@ -91,6 +103,12 @@ nav .plus{display:block;background:#0d5c46;color:#fff;width:46px;height:46px;lin
 <label for="sdesc">الوصف</label><textarea id="sdesc" rows="3" placeholder="جديدة ولا ملبوسة؟ اللون؟ الحالة؟"></textarea>
 <label for="sarea">حيك / منطقتك</label><input id="sarea" placeholder="مثال: حي... قرب...">
 <label for="shandover">كيف توصلي الحاجة؟</label><select id="shandover"><option value="point">نخليها في نقطة سوقنا</option><option value="collect">الطاكسي يجي ياخذها من عندي (بين الولايات)</option></select>
+<label for="sbundle">نوع البيع</label><select id="sbundle"><option value="single">حاجة وحدة</option><option value="bundle">لوط (بزاف حوايج مع بعضهم)</option></select>
+<div id="bundlefields" style="display:none">
+<label for="sbundleitems">شحال من حاجة في اللوط؟</label><input id="sbundleitems" inputmode="numeric" placeholder="مثال: 5">
+<label for="sbundlediscount">خصم اللوط % (إلا بغيتي، ولا خليه 0)</label><input id="sbundlediscount" inputmode="numeric" placeholder="مثال: 20">
+<p class="note">اكتبي ثمن اللوط كامل لتحت. إلا درتي خصم، يظهر الثمن قبل الخصم مشطوب والزبونة تخلص ثمن اللوط اللي كتبتي.</p>
+</div>
 <label for="sprice">الثمن بألف دورو</label><input id="sprice" inputmode="numeric" placeholder="مثال: 100">
 <label for="sphoto">صور الحاجة (من صورة وحدة حتى 10 صور)</label><input id="sphoto" type="file" accept="image/*" multiple>
 <button id="publish" type="button" style="display:block;width:100%;border:0;background:#0d5c46;color:#fff;font-weight:900;padding:16px;border-radius:16px;font-size:19px;margin-top:16px">انشري حاجتي</button>
@@ -104,7 +122,7 @@ nav .plus{display:block;background:#0d5c46;color:#fff;width:46px;height:46px;lin
 <label for="rcomment">تعليقك</label><textarea id="rcomment" rows="2" placeholder="كيف كانت البائعة؟"></textarea>
 <button id="sendreview" type="button" style="display:block;width:100%;border:0;background:#0d5c46;color:#fff;font-weight:900;padding:16px;border-radius:16px;font-size:19px;margin-top:16px">مشي التقييم</button>
 <p class="note" id="revresult"></p><div id="sellerreviews"></div></section>
-<section id="how"><h2>كيف يعمل؟</h2><p class="note">1. اختاري الحاجة واحجزيها هنا، تتحجز لك في الحين.<br>2. البائعة تشوف الحجز في صفحتها الخاصة وتجيب الحاجة في كيس مكتوب عليه الكود لنقطة الاستلام في ولايتها، أو توصلك لدارك.<br>3. عايني الحاجة وخلصي نقدا عند الاستلام.</p></section>
+<section id="how"><h2>كيف يعمل؟</h2><p class="note">1. اختاري الحاجة واحجزيها هنا، تتحجز لك في الحين.<br>2. البائعة تشوف الحجز في صفحتها الخاصة وتجيب الحاجة في كيس مكتوب عليه الكود لنقطة الاستلام في ولايتها، أو توصلك لدارك.<br>3. عايني الحاجة وخلصي نقدا عند الاستلام.<br>4. إلا تحجزت حاجة وما تباعتش في 15 يوم، الحجز يتلغى تلقائيا وترجع الحاجة متوفرة.</p></section>
 <section id="commission"><h2>العمولة</h2><p class="note">العمولة 5% فقط إلا تباعت الحاجة. مثال: حاجة بـ100 ألف دورو، البائعة تقبض 95 ألف دورو. ثمن التوصيل حسب ثمن الطاكسي داخل الولاية ولا بين الولايات، ويخلص للطاكسي عند الاستلام.</p></section>
 </main>
 <nav>
@@ -137,8 +155,8 @@ function render(){
  document.getElementById('products').innerHTML=list.length?list.map(({p,i})=>`
  <article class="card"><div style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory">${(p.imgs||[p.img]).map(u=>`<img src="${u}" alt="${p.name}" style="min-width:100%;scroll-snap-align:start">`).join('')}</div><div class="pad">
  <div class="code">${p.code} · ${p.wilaya}</div><h3>${p.name}</h3><p>${p.state}</p>
- <p class="price">${fmt(p.price)}</p>${p.rcount?`<p class="note">⭐ ${p.rating} (${p.rcount} تقييم للبائعة) <a href="#reviews" onclick="showReviews(\'${p.seller_key}\')">شوفي التقييمات</a></p>`:'<p class="note">⭐ البائعة ما عندها حتى تقييم دابا</p>'}${(p.imgs&&p.imgs.length>1)?`<p class="note">📷 ${p.imgs.length} صور — اسحبي الصورة</p>`:''}
- ${p.status==='available'?`<button class="buy" onclick="choose(${i})">احجزي هذه</button>`:`<button class="buy" disabled style="background:#ddd;color:#666">محجوزة</button>`}
+ ${p.is_bundle?`<p class="note" style="font-weight:900;color:#b33a2b">📦 لوط: ${p.bundle_items} حوايج مع بعضهم${p.bundle_discount_percent?` · خصم ${p.bundle_discount_percent}%`:''}</p>`:''}<p class="price">${p.is_bundle&&p.bundle_discount_percent?`<span style="text-decoration:line-through;color:#999;font-size:16px">${fmt(Math.round(p.price/(1-p.bundle_discount_percent/100)))}</span> `:''}${fmt(p.price)}</p>${p.is_bundle?`<p class="note">يتباع اللوط كامل، تقريبا ${Math.round(p.price/p.bundle_items)} ألف دورو للحاجة</p>`:''}${p.rcount?`<p class="note">⭐ ${p.rating} (${p.rcount} تقييم للبائعة) <a href="#reviews" onclick="showReviews(\'${p.seller_key}\')">شوفي التقييمات</a></p>`:'<p class="note">⭐ البائعة ما عندها حتى تقييم دابا</p>'}${(p.imgs&&p.imgs.length>1)?`<p class="note">📷 ${p.imgs.length} صور — اسحبي الصورة</p>`:''}
+ ${p.status==='available'?`<button class="buy" onclick="choose(${i})">احجزي هذه</button><button class="buy" style="background:#fff;color:#0d5c46;border:2px solid #0d5c46;margin-top:8px" onclick="chooseOffer(${i})">💬 راسلي البائعة / اعرضي ثمن</button>`:`<button class="buy" disabled style="background:#ddd;color:#666">محجوزة</button>`}
  </div></article>`).join(''):'<div class="empty">ما كاين حتى حاجة في هذه الفئة دابا. قريبا إن شاء الله.</div>';
  const first=products.find(p=>p.status==='available');
  if(first && !products.some(p=>p.code===selected.code && p.status==='available')) selected=first;
@@ -146,6 +164,20 @@ function render(){
 }
 function setCat(c){cat=c;render();}
 function choose(i){selected=products[i];update();document.getElementById('reserve').scrollIntoView({behavior:'smooth'});}
+function chooseOffer(i){selected=products[i];update();document.getElementById('offerchosen').textContent='الحاجة: '+selected.name+' ('+selected.code+') — الثمن '+fmt(selected.price);document.getElementById('offersec').scrollIntoView({behavior:'smooth'});}
+async function sendOffer(){
+ const g=id=>document.getElementById(id).value.trim(); const res=document.getElementById('offerresult');
+ if(!g('oname')||!g('ophone')){res.textContent='اكتبي اسمك ورقم هاتفك باش البائعة تقدر تجاوبك.';return;}
+ const btn=document.getElementById('sendoffer');btn.disabled=true;btn.textContent='جاري الإرسال...';
+ try{
+  const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/start_conversation',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_product_code:selected.code,p_buyer_name:g('oname'),p_buyer_phone:g('ophone'),p_buyer_wilaya:g('owilaya'),p_offer_price_alaf:g('oprice')?Number(g('oprice')):null,p_message:g('omsg')})});
+  const data=await r.json(); if(!r.ok) throw new Error(data.message||'offer');
+  const chat=new URL('chat.html?t='+data.chat_token,location.href).href;
+  const wa='https://wa.me/'+g('ophone').replace(/\D/g,'')+'?text='+encodeURIComponent('هذه صفحتي الخاصة في سوقنا باش نشوف جواب البائعة، ما نشاركهاش مع حتى واحد: '+chat);
+  res.innerHTML='✅ وصلات رسالتك/عرضك للبائعة! احفظي هاد الرابط الخاص باش تشوفي جوابها: <a href="'+chat+'">'+chat+'</a><br><a href="'+wa+'" target="_top" style="display:inline-block;margin-top:10px;background:#25d366;color:#fff;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:bold">احفظيها في واتساب ديالك</a>';
+ }catch(e){res.textContent='وقع مشكل في الإرسال. عاودي المحاولة.';}
+ finally{btn.disabled=false;btn.textContent='مشي الرسالة / العرض';}
+}
 function update(){
  const buyerWilaya=document.getElementById('wilaya').value;
  const pickupRadio=document.querySelector('input[name=delivery][value=pickup]');
@@ -163,11 +195,12 @@ function update(){
  document.getElementById('total').textContent='ثمن الحاجة: '+fmt(total)+(home?' + ثمن الطاكسي عند الاستلام (حسب طاكسي '+(sameWilaya?'داخل الولاية':'بين الولايات')+')':'');
 }
 async function loadProducts(){
+ try{await fetch(SUPABASE_URL+'/rest/v1/rpc/expire_old_reservations',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:'{}'});}catch(e){}
  try{
-  const r=await fetch(SUPABASE_URL+'/rest/v1/products?select=code,name,state,price_alaf,wilaya,image_url,image_urls,seller_key,status,category&order=created_at.desc',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});
+  const r=await fetch(SUPABASE_URL+'/rest/v1/products?select=code,name,state,price_alaf,wilaya,image_url,image_urls,seller_key,status,category,is_bundle,bundle_items,bundle_discount_percent&order=created_at.desc',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});
   if(!r.ok) throw new Error('load');
   const rows=await r.json();
-  if(rows.length) products=rows.map(x=>({code:x.code,name:x.name,state:x.state,price:Number(x.price_alaf),wilaya:x.wilaya,img:x.image_url,imgs:(x.image_urls&&x.image_urls.length?x.image_urls:[x.image_url]),seller_key:x.seller_key,status:x.status,category:x.category||'ملحفات'}));
+  if(rows.length) products=rows.map(x=>({code:x.code,name:x.name,state:x.state,price:Number(x.price_alaf),wilaya:x.wilaya,img:x.image_url,imgs:(x.image_urls&&x.image_urls.length?x.image_urls:[x.image_url]),seller_key:x.seller_key,status:x.status,category:x.category||'ملحفات',is_bundle:x.is_bundle,bundle_items:x.bundle_items,bundle_discount_percent:Number(x.bundle_discount_percent||0)}));
   try{const rr=await fetch(SUPABASE_URL+'/rest/v1/rpc/get_seller_ratings',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:'{}'}); if(rr.ok){const ratings=await rr.json(); products.forEach(p=>{const m=ratings.find(r=>r.seller_key===p.seller_key); if(m){p.rating=Number(m.avg_stars);p.rcount=Number(m.review_count);}});}}catch(e){}
  }catch(e){}
  render();
@@ -224,7 +257,7 @@ async function publish(){
    imgs.push(SUPABASE_URL+'/storage/v1/object/public/product-photos/'+fname);
   }
   const img=imgs[0];
-  const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/publish_product',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_seller_name:g('sname'),p_seller_phone:g('sphone'),p_wilaya:g('swilaya'),p_category:g('scat'),p_title:g('stitle'),p_description:g('sdesc'),p_price_alaf:Number(g('sprice')),p_image_url:img,p_image_urls:imgs,p_seller_area:g('sarea'),p_seller_handover:g('shandover')})});
+  const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/publish_product',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_seller_name:g('sname'),p_seller_phone:g('sphone'),p_wilaya:g('swilaya'),p_category:g('scat'),p_title:g('stitle'),p_description:g('sdesc'),p_price_alaf:Number(g('sprice')),p_image_url:img,p_image_urls:imgs,p_seller_area:g('sarea'),p_seller_handover:g('shandover'),p_is_bundle:g('sbundle')==='bundle',p_bundle_items:Number(g('sbundleitems')||1),p_bundle_discount_percent:Number(g('sbundlediscount')||0)})});
   const data=await r.json(); if(!r.ok) throw new Error(data.message||'publish');
   const panel=new URL('vendedora.html?t='+data.panel_token,location.href).href;
   const wa='https://wa.me/'+g('sphone').replace(/\D/g,'')+'?text='+encodeURIComponent('هذه صفحتي الخاصة في سوقنا باش نشوف الحجوزات، ما نشاركهاش مع حتى واحد: '+panel);
@@ -235,6 +268,7 @@ async function publish(){
  finally{btn.disabled=false;btn.textContent='انشري حاجتي';}
 }
 document.getElementById('publish').addEventListener('click',publish);
+document.getElementById('sbundle').addEventListener('change',e=>{document.getElementById('bundlefields').style.display=e.target.value==='bundle'?'block':'none';});
 async function showReviews(key){
  const box=document.getElementById('sellerreviews'); box.innerHTML='جاري تحميل التقييمات...';
  try{const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/get_seller_reviews',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_seller_key:key})});
@@ -250,6 +284,7 @@ async function sendReview(){
  catch(e){res.textContent='ما مشاش التقييم. تأكدي من كود الطلب ورقم الهاتف.';}
 }
 document.getElementById('sendreview').addEventListener('click',sendReview);
+document.getElementById('sendoffer').addEventListener('click',sendOffer);
 loadProducts();
 </script>
 </body>
