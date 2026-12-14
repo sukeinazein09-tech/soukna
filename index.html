@@ -75,7 +75,7 @@ nav .plus{display:block;background:#0d5c46;color:#fff;width:46px;height:46px;lin
 <label for="address">العنوان (للتوصيل إلى المنزل)</label><input id="address" autocomplete="street-address">
 <div class="total" id="total"></div>
 <button id="order" type="button">الحجز الآن</button><p class="note" id="result"></p>
-<p class="note">ثمن التوصيل إلى المنزل حسب ثمن سيارة الأجرة: داخل نفس الولاية حسب سيارة أجرة الولاية، وبين الولايات حسب سيارة أجرة ما بين الولايات. يخلص للسيارة أجرة عند الاستلام، زيادة على ثمن الحاجة. الداخلة ما فيهاش توصيل: الحاجة تخلى في الرابوني والاستلام من الرابوني. معاينة الحاجة قبل الدفع.</p>
+<p class="note">سعر التوصيل إلى المنزل حسب سعر سيارة الأجرة: داخل الولاية نفسها حسب سيارة أجرة الولاية، وبين الولايات حسب سيارة أجرة ما بين الولايات. يدفع لسيارة الأجرة عند الاستلام، زيادة على سعر الشيء. الداخلة لا يوجد فيها توصيل: يترك الشيء في الرابوني والاستلام من الرابوني. معاينة الشيء قبل الدفع.</p>
 </section>
 
 <section id="offersec">
@@ -88,11 +88,11 @@ nav .plus{display:block;background:#0d5c46;color:#fff;width:46px;height:46px;lin
 <label for="omsg">الرسالة إلى البائع</label><textarea id="omsg" rows="3" placeholder="سلام، عندي سؤال على..."></textarea>
 <button id="sendoffer" type="button" style="display:block;width:100%;border:0;background:#0d5c46;color:#fff;font-weight:900;padding:16px;border-radius:16px;font-size:19px;margin-top:16px">إرسال الرسالة / العرض</button>
 <p class="note" id="offerresult"></p>
-<p class="note">رقم الهاتف ما يظهرش للناس. الجواب يوصل في رابط خاص يظهر هنا، من الأحسن حفظه. إلا قُبل العرض، الحاجة تتحجز بثمن العرض والدفع نقدا عند الاستلام.</p>
+<p class="note">رقم الهاتف لا يظهر للناس. يصل الجواب في رابط خاص يظهر هنا، ومن الأفضل حفظه. إذا قُبل العرض، يُحجز الشيء بسعر العرض والدفع نقدا عند الاستلام.</p>
 </section>
 <section id="sellsec">
 <h2>البيع في سوقنا: نشر الشيء بنفسك</h2>
-<p class="note">تعمير هذا المعلومات ورفع الصور، والحاجة تظهر في سوقنا في الحين. إذا بيعت، الدفع نقدا. العمولة 5% غير إذا بيعت. رقم الهاتف ما يظهرش للناس. ممنوع نشر رقم الهاتف ولا واتساب في العنوان ولا الوصف، والبيع يكون داخل سوقنا بالرمز. من يبيع 3 مرات خارج سوقنا بعد النشر فيها يعاقب بشهر دون نشر ويظهر له السبب. وتكرار النشر والإلغاء 3 مرات يوقف النشر شهر تلقائيا.</p>
+<p class="note">ملء هذه المعلومات ورفع الصور، ويظهر الشيء في سوقنا فورا. إذا بيع، الدفع نقدا. العمولة 5% فقط إذا بيع. رقم الهاتف لا يظهر للناس. ممنوع نشر رقم الهاتف أو واتساب في العنوان أو الوصف، ويكون البيع داخل سوقنا بالرمز. من يبيع 3 مرات خارج سوقنا بعد النشر فيها يعاقب بشهر دون نشر ويظهر له السبب. وتكرار النشر والإلغاء 3 مرات يوقف النشر شهرا تلقائيا.</p>
 <label for="sname">الاسم</label><input id="sname" autocomplete="name">
 <label for="sphone">رقم الهاتف</label><input id="sphone" inputmode="tel" autocomplete="tel" placeholder="+213 ...">
 <label for="swilaya">الولاية</label>
@@ -191,7 +191,7 @@ function update(){
  const t=transport(), total=Number(selected.price)+t;
  const home=document.querySelector('input[name=delivery]:checked').value==='home';
  document.getElementById('chosen').textContent='الحاجة المختارة: '+selected.name+' ('+selected.code+') — '+selected.state;
- document.getElementById('pickupLabel').textContent=dajla?'الداخلة ما فيهاش توصيل: الحاجة تخلى في الرابوني والاستلام من الرابوني':!sameWilaya?'الاستلام المجاني غير ممكن من ولاية أخرى، التوصيل إلى المنزل':selected.wilaya==='العيون'?'الاستلام من محل اقزومال، العيون الگلتة على الشارع الرسمي — مجانا':selected.wilaya==='السمارة'?'الاستلام من نقطة سوقنا: السمارة تفاريتي حي 4 قرب الادارة — مجانا':'الاستلام من نقطة سوقنا في '+selected.wilaya+' — مجانا';
+ document.getElementById('pickupLabel').textContent=dajla?'الداخلة لا يوجد فيها توصيل: يترك الشيء في الرابوني والاستلام من الرابوني':!sameWilaya?'الاستلام المجاني غير ممكن من ولاية أخرى، التوصيل إلى المنزل':selected.wilaya==='العيون'?'الاستلام من محل اقزومال، العيون الگلتة على الشارع الرسمي — مجانا':selected.wilaya==='السمارة'?'الاستلام من نقطة سوقنا: السمارة تفاريتي حي 4 قرب الادارة — مجانا':'الاستلام من نقطة سوقنا في '+selected.wilaya+' — مجانا';
  document.getElementById('total').textContent='ثمن الحاجة: '+fmt(total)+(home?' + ثمن سيارة الأجرة عند الاستلام (حسب سيارة أجرة '+(sameWilaya?'داخل الولاية':'بين الولايات')+')':'');
 }
 async function loadProducts(){
