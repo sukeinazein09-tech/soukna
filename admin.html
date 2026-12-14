@@ -22,7 +22,7 @@ button{background:#7a4a21;color:#fff;border:0;border-radius:12px;padding:12px 20
 <body>
 <main>
 <h1>سوقنا · لوحتي</h1>
-<p class="note">هنا تشوفين كل الحجوزات وعمولتك. احفظي هذا الرابط ولا تشاركيه مع حتى واحد.</p>
+<p class="note">هنا تظهر كل الحجوزات والعمولة. حفظ هذا الرابط وعدم مشاركته مع حتى واحد.</p>
 <button id="refresh" type="button">تحديث</button>
 <div id="totals" class="totals"></div>
 <div id="list"><p class="note">جاري التحميل…</p></div>
@@ -48,13 +48,13 @@ async function load(){
     list.innerHTML=rows.map(o=>`<div class="card">
       <p class="big">${esc(o.product_code)} · ${esc(o.product_name)}</p>
       <p>الثمن: ${esc(o.price_alaf)} ألف دورو · عمولتك: <b>${esc(o.sukeina_commission_alaf)} ألف دورو</b>${Number(o.boutique_commission_alaf)>0?' · عمولة البوتيك: '+esc(o.boutique_commission_alaf)+' ألف دورو':''}</p>
-      <p>البائعة: ${esc(o.seller_name||'')} ${esc(o.seller_phone||'')}</p>
-      <p>الزبونة: ${esc(o.buyer_name)} · ${esc(o.buyer_phone)} · ${esc(o.buyer_wilaya)}</p>
+      <p>البائع: ${esc(o.seller_name||'')} ${esc(o.seller_phone||'')}</p>
+      <p>جهة الشراء: ${esc(o.buyer_name)} · ${esc(o.buyer_phone)} · ${esc(o.buyer_wilaya)}</p>
       <p>${o.delivery_type==='pickup'?'استلام من نقطة الاستلام':'توصيل للدار'+(o.address?' · '+esc(o.address):'')}</p>
       <p>كود الطلب: <b>${esc(o.order_code)}</b> · المجموع نقدا: <b>${esc(o.total_alaf)} ألف دورو</b></p>
       <p><span class="badge">${esc(o.status)}</span> <span class="note">${esc(String(o.created_at||'').slice(0,10))}</span></p>
     </div>`).join('');
-  }catch(e){list.innerHTML='<p class="note">ما قدرنا نجيبو الحجوزات. جربي مرة أخرى.</p>'}
+  }catch(e){list.innerHTML='<p class="note">ما قدرنا نجيبو الحجوزات. إعادة المحاولة.</p>'}
 }
 document.getElementById('refresh').addEventListener('click',load);
 load();

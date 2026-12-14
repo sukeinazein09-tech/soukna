@@ -22,7 +22,7 @@ async function load(){
    <p class="big">🚕 ${esc(o.from_wilaya)} ← ${esc(o.buyer_wilaya)}</p>
    <p>${esc(o.product_name)} (${esc(o.product_code)}) — ${esc(o.price_alaf)} ألف دورو + ثمن الطاكسي</p>
    <p>كود الطلب: <b>${esc(o.order_code)}</b></p>
-   <p><b>الاستلام:</b> ${o.seller_handover==='collect'?'من عند البائعة':'من نقطة سوقنا'} · ${esc(o.seller_name||'')} · ${esc(o.seller_phone||'')} · ${esc(o.seller_area||'')}</p>
+   <p><b>الاستلام:</b> ${o.seller_handover==='collect'?'من عند البائع':'من نقطة سوقنا'} · ${esc(o.seller_name||'')} · ${esc(o.seller_phone||'')} · ${esc(o.seller_area||'')}</p>
    <p><b>التوصيل:</b> ${esc(o.buyer_name)} · ${esc(o.buyer_phone)} · ${esc(o.buyer_area||'')} ${esc(o.address||'')}</p>
    <p><span class="badge">${esc(o.status)}</span></p></div>`).join('');
  }catch(e){list.innerHTML='<p class="note">ما قدرنا نجيبو الطلبات. جرب مرة أخرى.</p>'}
