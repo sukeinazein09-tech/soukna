@@ -92,7 +92,7 @@ nav .plus{display:block;background:#0d5c46;color:#fff;width:46px;height:46px;lin
 </section>
 <section id="sellsec">
 <h2>البيع في سوقنا: نشر الحاجة بنفسك</h2>
-<p class="note">تعمير هاد المعلومات ورفع الصور، والحاجة تظهر في سوقنا في الحين. إلا تباعت، الخلاص نقدا. العمولة 5% غير إلا تباعت. رقم الهاتف ما يظهرش للناس. ممنوع نشر رقم الهاتف ولا واتساب في العنوان ولا الوصف، والبيع يكون داخل سوقنا بالكود.</p>
+<p class="note">تعمير هاد المعلومات ورفع الصور، والحاجة تظهر في سوقنا في الحين. إلا تباعت، الخلاص نقدا. العمولة 5% غير إلا تباعت. رقم الهاتف ما يظهرش للناس. ممنوع نشر رقم الهاتف ولا واتساب في العنوان ولا الوصف، والبيع يكون داخل سوقنا بالكود. من يبيع 3 مرات خارج سوقنا بعد النشر فيها يعاقب بشهر بلا نشر ويظهر له السبب.</p>
 <label for="sname">الاسم</label><input id="sname" autocomplete="name">
 <label for="sphone">رقم الهاتف</label><input id="sphone" inputmode="tel" autocomplete="tel" placeholder="+213 ...">
 <label for="swilaya">الولاية</label>
@@ -264,7 +264,7 @@ async function publish(){
   res.innerHTML='✅ تنشرت الحاجة! الكود: <b>'+data.product_code+'</b><br>هذه الصفحة الخاصة باش تظهر الحجوزات، حفظها وعدم مشاركتها: <a href="'+panel+'">'+panel+'</a><br><a href="'+wa+'" target="_top" style="display:inline-block;margin-top:10px;background:#25d366;color:#fff;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:bold">حفظها في واتساب</a>';
   cat=g('scat'); await loadProducts();
   document.getElementById('products').scrollIntoView({behavior:'smooth'});
- }catch(e){res.textContent='ما تنشرتش. ممنوع كتابة رقم الهاتف ولا واتساب في العنوان ولا الوصف، البيع يكون داخل سوقنا.';}
+ }catch(e){res.textContent='ما تنشرتش. ممنوع كتابة رقم الهاتف ولا واتساب في العنوان ولا الوصف، البيع يكون داخل سوقنا. وإلا كان النشر موقفا بسبب البيع خارج سوقنا، يظهر السبب في اللوحة الخاصة.';}
  finally{btn.disabled=false;btn.textContent='نشر الحاجة';}
 }
 document.getElementById('publish').addEventListener('click',publish);

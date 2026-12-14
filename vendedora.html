@@ -20,7 +20,7 @@ button{background:#7a4a21;color:#fff;border:0;border-radius:12px;padding:12px 20
 <main>
 <h1>سوقنا · لوحة البائع</h1>
 <p class="note">هنا يظهر كل طلب جديد. حفظ هذا الرابط في الهاتف وعدم مشاركته مع أحد.</p>
-<button id="refresh" type="button">تحديث</button>
+<button id="refresh" type="button">تحديث</button><div id="banBanner"></div>
 <h2 style="color:#7a4a21">الرسائل والعروض 💬</h2><div id="convs"><p class="note">جاري التحميل…</p></div><h2 style="color:#7a4a21">الطلبات</h2><div id="list"><p class="note">جاري التحميل…</p></div>
 </main>
 <script>
@@ -76,8 +76,10 @@ async function decideOffer(id,accept){if(!confirm(accept?'تأكيد قبول ا
  try{const d=await rpc('seller_decide_offer',{p_token:token,p_conversation_id:id,p_accept:accept});
  alert(d.status==='accepted'?'تقبل العرض! كود الطلب: '+d.order_code:'ترفض العرض.');loadConvs();load();}
  catch(e){alert('ما تمشاتش. ممنوع إرسال رقم الهاتف ولا واتساب، الكلام يكون داخل سوقنا.')}}
-document.getElementById('refresh').addEventListener('click',()=>{load();loadConvs();});
-load();loadConvs();
+document.getElementById('refresh').addEventListener('click',()=>{async function loadBan(){try{const d=await rpc('get_seller_ban',{p_token:token});if(d)document.getElementById('banBanner').innerHTML=d.banned?'<div class="card" style="background:#fde8e8;border-color:#e5a3a3"><p class="big">⛔ النشر موقف شهر</p><p>السبب: '+esc(d.reason)+'</p><p>حتى: '+esc(String(d.banned_until).slice(0,10))+'</p></div>':'<div class="card" style="background:#fff3d6;border-color:#e5c98a"><p class="big">⚠️ تنبيه '+esc(d.strikes)+' من 3</p><p>السبب: البيع خارج سوقنا. عند البيع الثالث خارج سوقنا، النشر يوقف شهر.</p></div>';}catch(e){}}
+load();loadConvs();loadBan();});
+async function loadBan(){try{const d=await rpc('get_seller_ban',{p_token:token});if(d)document.getElementById('banBanner').innerHTML=d.banned?'<div class="card" style="background:#fde8e8;border-color:#e5a3a3"><p class="big">⛔ النشر موقف شهر</p><p>السبب: '+esc(d.reason)+'</p><p>حتى: '+esc(String(d.banned_until).slice(0,10))+'</p></div>':'<div class="card" style="background:#fff3d6;border-color:#e5c98a"><p class="big">⚠️ تنبيه '+esc(d.strikes)+' من 3</p><p>السبب: البيع خارج سوقنا. عند البيع الثالث خارج سوقنا، النشر يوقف شهر.</p></div>';}catch(e){}}
+load();loadConvs();loadBan();
 </script>
 </body>
 </html>
