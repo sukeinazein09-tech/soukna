@@ -92,7 +92,7 @@ nav .plus{display:block;background:#0d5c46;color:#fff;width:46px;height:46px;lin
 </section>
 <section id="sellsec">
 <h2>البيع في سوقنا: نشر الحاجة بنفسك</h2>
-<p class="note">تعمير هاد المعلومات ورفع الصور، والحاجة تظهر في سوقنا في الحين. إلا تباعت، الخلاص نقدا. العمولة 5% غير إلا تباعت. رقم الهاتف ما يظهرش للناس.</p>
+<p class="note">تعمير هاد المعلومات ورفع الصور، والحاجة تظهر في سوقنا في الحين. إلا تباعت، الخلاص نقدا. العمولة 5% غير إلا تباعت. رقم الهاتف ما يظهرش للناس. ممنوع نشر رقم الهاتف ولا واتساب في العنوان ولا الوصف، والبيع يكون داخل سوقنا بالكود.</p>
 <label for="sname">الاسم</label><input id="sname" autocomplete="name">
 <label for="sphone">رقم الهاتف</label><input id="sphone" inputmode="tel" autocomplete="tel" placeholder="+213 ...">
 <label for="swilaya">الولاية</label>
@@ -175,7 +175,7 @@ async function sendOffer(){
   const chat=new URL('chat.html?t='+data.chat_token,location.href).href;
   const wa='https://wa.me/'+g('ophone').replace(/\D/g,'')+'?text='+encodeURIComponent('هذه صفحتي الخاصة في سوقنا باش نشوف جواب البائع، ما نشاركهاش مع حتى واحد: '+chat);
   res.innerHTML='✅ وصلات الرسالة/العرض للبائع! حفظ هاد الرابط الخاص باش يظهر الجواب: <a href="'+chat+'">'+chat+'</a><br><a href="'+wa+'" target="_top" style="display:inline-block;margin-top:10px;background:#25d366;color:#fff;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:bold">حفظها في واتساب</a>';
- }catch(e){res.textContent='وقع مشكل في الإرسال. إعادة المحاولة.';}
+ }catch(e){res.textContent='ما تمشاتش الرسالة. ممنوع إرسال رقم الهاتف ولا واتساب، الكلام يكون داخل سوقنا.';}
  finally{btn.disabled=false;btn.textContent='إرسال الرسالة / العرض';}
 }
 function update(){
@@ -264,7 +264,7 @@ async function publish(){
   res.innerHTML='✅ تنشرت الحاجة! الكود: <b>'+data.product_code+'</b><br>هذه الصفحة الخاصة باش تظهر الحجوزات، حفظها وعدم مشاركتها: <a href="'+panel+'">'+panel+'</a><br><a href="'+wa+'" target="_top" style="display:inline-block;margin-top:10px;background:#25d366;color:#fff;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:bold">حفظها في واتساب</a>';
   cat=g('scat'); await loadProducts();
   document.getElementById('products').scrollIntoView({behavior:'smooth'});
- }catch(e){res.textContent='وقع مشكل في النشر. إعادة المحاولة، وإلا ما مشاش إرسال واتساب.';}
+ }catch(e){res.textContent='ما تنشرتش. ممنوع كتابة رقم الهاتف ولا واتساب في العنوان ولا الوصف، البيع يكون داخل سوقنا.';}
  finally{btn.disabled=false;btn.textContent='نشر الحاجة';}
 }
 document.getElementById('publish').addEventListener('click',publish);

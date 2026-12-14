@@ -75,7 +75,7 @@ async function replyConv(id){const body=document.getElementById('reply-'+id).val
 async function decideOffer(id,accept){if(!confirm(accept?'تأكيد قبول العرض؟ الحاجة تتحجز بثمن العرض.':'تأكيد رفض العرض؟'))return;
  try{const d=await rpc('seller_decide_offer',{p_token:token,p_conversation_id:id,p_accept:accept});
  alert(d.status==='accepted'?'تقبل العرض! كود الطلب: '+d.order_code:'ترفض العرض.');loadConvs();load();}
- catch(e){alert('وقع مشكل. يمكن الحاجة تحجزت قبل.')}}
+ catch(e){alert('ما تمشاتش. ممنوع إرسال رقم الهاتف ولا واتساب، الكلام يكون داخل سوقنا.')}}
 document.getElementById('refresh').addEventListener('click',()=>{load();loadConvs();});
 load();loadConvs();
 </script>
