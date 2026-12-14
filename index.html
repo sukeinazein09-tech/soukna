@@ -6,7 +6,7 @@
 <title>سوقنا · Soukna</title>
 <meta name="description" content="سوقنا في جميع الولايات: البيع والشراء والدفع نقدا عند الاستلام.">
 <meta property="og:title" content="سوقنا · Soukna">
-<meta property="og:description" content="ملحفات وحوايج للبيع في جميع الولايات. الدفع نقدا عند الاستلام.">
+<meta property="og:description" content="ملحفات وأشياء للبيع في جميع الولايات. الدفع نقدا عند الاستلام.">
 <meta property="og:image" content="img/portada.jpg">
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f7f1e8;color:#26332e;padding-bottom:86px}
 .top{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 8px;max-width:980px;margin:auto}
@@ -46,7 +46,7 @@ nav .plus{display:block;background:#0d5c46;color:#fff;width:46px;height:46px;lin
 <main id="home">
 <div class="hero"><img src="img/portada.jpg" alt="سوقنا"><div class="shade"></div><div class="txt">
 <h1>الشراء والبيع بسهولة</h1>
-<p>الحجز في التطبيق، ثم اختيار الاستلام من نقطة سوقنا في الولاية أو التوصيل إلى باب الدار. معاينة المنتج والدفع نقدا عند الاستلام.</p>
+<p>الحجز في التطبيق، ثم اختيار الاستلام من نقطة سوقنا في الولاية أو التوصيل إلى باب المنزل. معاينة المنتج والدفع نقدا عند الاستلام.</p>
 </div></div>
 <div class="pills">
 <span class="pill">💵 الدفع نقدا عند الاستلام</span><span class="pill">🏪 الاستلام من محل معروف</span>
@@ -100,13 +100,13 @@ nav .plus{display:block;background:#0d5c46;color:#fff;width:46px;height:46px;lin
 <label for="scat">الفئة</label>
 <select id="scat"><option>ملحفات</option><option>ملابس</option><option>حقائب</option><option>أحذية</option><option>أطفال</option><option>أجهزة كهربائية</option><option>مجوهرات</option><option>أشياء المنزل</option><option>جمال</option></select>
 <label for="stitle">اسم الشيء</label><input id="stitle" placeholder="مثال: ملحفة جديدة، ثلاجة، خاتم ذهب...">
-<label for="sdesc">الوصف</label><textarea id="sdesc" rows="3" placeholder="جديدة ولا ملبوسة؟ اللون؟ الحالة؟"></textarea>
+<label for="sdesc">الوصف</label><textarea id="sdesc" rows="3" placeholder="هل هو جديد أم مستعمل؟ اللون؟ الحالة؟"></textarea>
 <label for="sarea">الحي / المنطقة</label><input id="sarea" placeholder="مثال: حي... قرب...">
 <label for="shandover">كيف يصل الشيء؟</label><select id="shandover"><option value="point">تركه في نقطة سوقنا</option><option value="collect">تأتي سيارة الأجرة لأخذه (بين الولايات)</option></select>
 <label for="sbundle">نوع البيع</label><select id="sbundle"><option value="single">شيء واحد</option><option value="bundle">مجموعة (فيها عدة أشياء)</option></select>
 <div id="bundlefields" style="display:none">
 <label for="sbundleitems">كم شيئا في المجموعة؟</label><input id="sbundleitems" inputmode="numeric" placeholder="مثال: 5">
-<label for="sbundlediscount">خصم المجموعة % (اختياري، ولا 0)</label><input id="sbundlediscount" inputmode="numeric" placeholder="مثال: 20">
+<label for="sbundlediscount">خصم المجموعة % (اختياري، أو 0)</label><input id="sbundlediscount" inputmode="numeric" placeholder="مثال: 20">
 <p class="note">كتابة سعر المجموعة كاملا في الأسفل. إذا كان هناك خصم، يظهر السعر قبل الخصم مشطوبا ويكون الدفع بسعر المجموعة المكتوب.</p>
 </div>
 <label for="sprice">الثمن بألف دورو</label><input id="sprice" inputmode="numeric" placeholder="مثال: 100">
@@ -115,7 +115,7 @@ nav .plus{display:block;background:#0d5c46;color:#fff;width:46px;height:46px;lin
 <p class="note" id="pubresult"></p>
 </section>
 <section id="confirmsec" class="card"><h2>تأكيد الاستلام</h2><p class="note">بعد الاستلام، تأكيد أن كل شيء جيد، أو إرجاع الشيء وكتابة السبب. إذا أُرجع مرتين: تقييم سلبي. ثلاث مرات: توقيف شهر.</p><label>رمز الطلب</label><input id="ccode" placeholder="SK-..."><label>رقم الهاتف</label><input id="cphone" inputmode="tel"><label>السبب (إذا كان إرجاعا)</label><input id="creason"><div style="display:flex;gap:8px;margin-top:10px"><button onclick="confirmReceipt(true)">✅ كل شيء جيد</button><button class="ghost" onclick="confirmReceipt(false)">↩️ إرجاع</button></div><p id="cresult" class="note"></p></section><section id="reviews"><h2>تقييم البائع ⭐</h2>
-<p class="note">بعد الحجز والشراء، تقييم البائع برمز الطلب ورقم الهاتف. وإلا تلغاو اثنين طلبات من جهة البيع، التطبيق يعطي تقييم سلبي تلقائيا.</p>
+<p class="note">بعد الحجز والشراء، تقييم البائع برمز الطلب ورقم الهاتف. وإذا أُلغي طلبان من جهة البيع، يمنح التطبيق تقييما سلبيا تلقائيا.</p>
 <label for="rcode">رمز الطلب</label><input id="rcode" placeholder="SK-...">
 <label for="rphone">رقم الهاتف</label><input id="rphone" inputmode="tel">
 <label for="rstars">التقييم</label><select id="rstars"><option value="5">⭐⭐⭐⭐⭐ ممتازة</option><option value="4">⭐⭐⭐⭐ جيدة</option><option value="3">⭐⭐⭐ عادية</option><option value="2">⭐⭐ ضعيفة</option><option value="1">⭐ سيئة</option></select>
@@ -123,7 +123,7 @@ nav .plus{display:block;background:#0d5c46;color:#fff;width:46px;height:46px;lin
 <button id="sendreview" type="button" style="display:block;width:100%;border:0;background:#0d5c46;color:#fff;font-weight:900;padding:16px;border-radius:16px;font-size:19px;margin-top:16px">إرسال التقييم</button>
 <p class="note" id="revresult"></p><div id="sellerreviews"></div></section>
 <section id="how"><h2>كيف يعمل؟</h2><p class="note">1. اختيار الشيء وحجزه هنا، فيتم الحجز فورا.<br>2. يظهر الحجز في الصفحة الخاصة للبائع، ويصل الشيء في كيس مكتوب عليه الرمز إلى نقطة الاستلام، أو بالتوصيل إلى المنزل.<br>3. معاينة الشيء والدفع نقدا عند الاستلام.<br>4. إذا حُجز شيء ولم يُبع خلال 15 يوما، يلغى الحجز تلقائيا ويعود الشيء متوفرا.</p></section>
-<section id="commission"><h2>العمولة</h2><p class="note">العمولة 5% فقط إذا بيعت الحاجة. مثال: حاجة بـ100 ألف دورو، قبض 95 ألف دورو. ثمن التوصيل حسب ثمن سيارة الأجرة داخل الولاية ولا بين الولايات، ويخلص للسيارة أجرة عند الاستلام.</p></section>
+<section id="commission"><h2>العمولة</h2><p class="note">العمولة 5% فقط إذا بيع الشيء. مثال: شيء بـ100 ألف دورو، يستلم البائع 95 ألف دورو. أجرة التوصيل حسب أجرة سيارة الأجرة داخل الولاية أو بين الولايات، وتدفع لسيارة الأجرة عند الاستلام.</p></section>
 </main>
 <nav>
 <a href="#home">🏠<br>الرئيسية</a>
@@ -137,10 +137,10 @@ const DRIVER_WA='213672564497';
 const SUPABASE_URL='https://rdxiifgdqxuofqiqbtol.supabase.co';
 const SUPABASE_KEY='sb_publishable_yKXAFn_NLAaLumpNvJ_rwg_JT7Hyw5E';
 let products=[
-{code:'LAY-001',name:'ملحفة عنابية وزرقاء وبنفسجية',state:'ملحفة من الشگة ملبوسة الا مدة اسوايع، اجيدة انيقة و اتحفل ما شاء الله لا اتفوتك',price:40,img:'img/melahfa-1.jpg',status:'available',wilaya:'العيون'},
+{code:'LAY-001',name:'ملحفة عنابية وزرقاء وبنفسجية',state:'ملحفة من الشگة ملبوسة الا مدة اسوايع، ازوينة انيقة و اتحفل ما شاء الله لا اتفوتك',price:40,img:'img/melahfa-1.jpg',status:'available',wilaya:'العيون'},
 {code:'LAY-002',name:'ملحفة زرقاء فاتحة مخططة',state:'ملحفة من السليكً انيقة و رائعة فالليل ملبوسة مرات غير مزالت الا اتحفل',price:20,img:'img/melahfa-2.jpg',status:'available',wilaya:'العيون'},
-{code:'LAY-003',name:'ملحفة ملونة داكنة',state:'ملحفة من لخياطة ملبوسة اثلت مرات اجيدة حتا و لبيقة و فاخرة گومها گاظ غير لعدتي باغية انگوميهالك ولا اتگوميها عندك و ننقس عنك 20 الف دورو',price:140,img:'img/melahfa-3.jpg',status:'available',wilaya:'العيون'},
-{code:'LAY-004',name:'ملحفة خضراء وبنفسجية وذهبية',state:'ملحفة من اخياطة النجيمة ملبوسة اثلت مرات اجيدة حتا و لبيقة و فاخرة گومها گاظ غير لعدتي باغية انگوميهالك ولا اتگوميها عندك و ننقس عنك 20 الف دورو',price:140,img:'img/melahfa-4.jpg',status:'available',wilaya:'العيون'},
+{code:'LAY-003',name:'ملحفة ملونة داكنة',state:'ملحفة من لخياطة ملبوسة اثلت مرات ازوينة حتا و لبيقة و فاخرة گومها گاظ غير لعدتي باغية انگوميهالك ولا اتگوميها عندك و ننقس عنك 20 الف دورو',price:140,img:'img/melahfa-3.jpg',status:'available',wilaya:'العيون'},
+{code:'LAY-004',name:'ملحفة خضراء وبنفسجية وذهبية',state:'ملحفة من اخياطة النجيمة ملبوسة اثلت مرات ازوينة حتا و لبيقة و فاخرة گومها گاظ غير لعدتي باغية انگوميهالك ولا اتگوميها عندك و ننقس عنك 20 الف دورو',price:140,img:'img/melahfa-4.jpg',status:'available',wilaya:'العيون'},
 {code:'LAY-005',name:'ملحفة جديدة فخمة',state:'ملحفة من لخياطة جديدة انيقة فخمة و راقية الا اشري و البسي و ابرزي اب اخيار الاوان',price:300,img:'img/melahfa-5.jpg',status:'available',wilaya:'العيون'}
 ];
 let selected=products[0];
@@ -164,7 +164,7 @@ function render(){
 }
 function setCat(c){cat=c;render();}
 function choose(i){selected=products[i];update();document.getElementById('reserve').scrollIntoView({behavior:'smooth'});}
-function chooseOffer(i){selected=products[i];update();document.getElementById('offerchosen').textContent='الحاجة: '+selected.name+' ('+selected.code+') — الثمن '+fmt(selected.price);document.getElementById('offersec').scrollIntoView({behavior:'smooth'});}
+function chooseOffer(i){selected=products[i];update();document.getElementById('offerchosen').textContent='الشيء: '+selected.name+' ('+selected.code+') — الثمن '+fmt(selected.price);document.getElementById('offersec').scrollIntoView({behavior:'smooth'});}
 async function sendOffer(){
  const g=id=>document.getElementById(id).value.trim(); const res=document.getElementById('offerresult');
  if(!g('oname')||!g('ophone')){res.textContent='كتابة الاسم ورقم الهاتف ليصل الجواب.';return;}
@@ -175,7 +175,7 @@ async function sendOffer(){
   const chat=new URL('chat.html?t='+data.chat_token,location.href).href;
   const wa='https://wa.me/'+g('ophone').replace(/\D/g,'')+'?text='+encodeURIComponent('هذه صفحتي الخاصة في سوقنا لرؤية جواب البائع، لا أشاركها مع أي شخص: '+chat);
   res.innerHTML='✅ وصلت الرسالة/العرض إلى البائع! حفظ هذا الرابط الخاص ليظهر الجواب: <a href="'+chat+'">'+chat+'</a><br><a href="'+wa+'" target="_top" style="display:inline-block;margin-top:10px;background:#25d366;color:#fff;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:bold">حفظه في واتساب</a>';
- }catch(e){res.textContent='ما تمشاتش الرسالة. ممنوع إرسال رقم الهاتف ولا واتساب، الكلام يكون داخل سوقنا.';}
+ }catch(e){res.textContent='لم ترسل الرسالة. يمنع إرسال رقم الهاتف أو واتساب، ويكون التواصل داخل سوقنا.';}
  finally{btn.disabled=false;btn.textContent='إرسال الرسالة / العرض';}
 }
 function update(){
@@ -192,7 +192,7 @@ function update(){
  const home=document.querySelector('input[name=delivery]:checked').value==='home';
  document.getElementById('chosen').textContent='الحاجة المختارة: '+selected.name+' ('+selected.code+') — '+selected.state;
  document.getElementById('pickupLabel').textContent=dajla?'الداخلة لا يوجد فيها توصيل: يترك الشيء في الرابوني والاستلام من الرابوني':!sameWilaya?'الاستلام المجاني غير ممكن من ولاية أخرى، التوصيل إلى المنزل':selected.wilaya==='العيون'?'الاستلام من محل اقزومال، العيون الگلتة على الشارع الرسمي — مجانا':selected.wilaya==='السمارة'?'الاستلام من نقطة سوقنا: السمارة تفاريتي حي 4 قرب الادارة — مجانا':'الاستلام من نقطة سوقنا في '+selected.wilaya+' — مجانا';
- document.getElementById('total').textContent='ثمن الحاجة: '+fmt(total)+(home?' + ثمن سيارة الأجرة عند الاستلام (حسب سيارة أجرة '+(sameWilaya?'داخل الولاية':'بين الولايات')+')':'');
+ document.getElementById('total').textContent='ثمن الشيء: '+fmt(total)+(home?' + ثمن سيارة الأجرة عند الاستلام (حسب سيارة أجرة '+(sameWilaya?'داخل الولاية':'بين الولايات')+')':'');
 }
 async function loadProducts(){
  try{await fetch(SUPABASE_URL+'/rest/v1/rpc/expire_old_reservations',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:'{}'});}catch(e){}
@@ -221,13 +221,13 @@ async function reserve(){
   if(!r.ok) throw new Error(data.message||'reserve');
   let driverBtn='';
   if(delivery==='home' && wilaya!==selected.wilaya){
-   const msg='سلام أحمد، عندي توصيل سوقنا بين الولايات.\nرمز الطلب: '+data.order_code+'\nالحاجة: '+selected.name+' ('+selected.code+')\nمن: '+selected.wilaya+'\nإلى: '+wilaya+'\nاسمي: '+name+'\nرقمي: '+phone+'\nالحي/المنطقة: '+document.getElementById('area').value.trim()+'\nالعنوان: '+address+'\nنتافقو فين تستلم الحاجة وفين توصلها لي، وثمن سيارة الأجرة.';
+   const msg='السلام عليكم أحمد، لدي توصيل سوقنا بين الولايات.\nرمز الطلب: '+data.order_code+'\nالشيء: '+selected.name+' ('+selected.code+')\nمن: '+selected.wilaya+'\nإلى: '+wilaya+'\nاسمي: '+name+'\nرقمي: '+phone+'\nالحي/المنطقة: '+document.getElementById('area').value.trim()+'\nالعنوان: '+address+'\nسنتفق على مكان استلام الشيء ومكان توصيله، وعلى أجرة سيارة الأجرة.';
    driverBtn='<br><a href="https://wa.me/'+DRIVER_WA+'?text='+encodeURIComponent(msg)+'" target="_top" style="display:inline-block;margin-top:10px;background:#25d366;color:#fff;padding:14px 20px;border-radius:12px;text-decoration:none;font-weight:bold">🚕 إرسال إشعار لأحمد سيارة الأجرة</a><br>الضغط على الزر ليصل الإشعار إلى أحمد والاتفاق على الاستلام.';
   }
-  result.innerHTML='✅ تم الحجز! رمز الطلب: <b>'+data.order_code+'</b><br>ثمن الحاجة: '+fmt(data.total_alaf)+' نقدا عند الاستلام'+(delivery==='home'?' + ثمن سيارة الأجرة حسب ثمن سيارة الأجرة.':'.')+driverBtn+'<br>من بعد، تقييم البائع في قسم التقييم بهذا الرمز.';
+  result.innerHTML='✅ تم الحجز! رمز الطلب: <b>'+data.order_code+'</b><br>ثمن الشيء: '+fmt(data.total_alaf)+' نقدا عند الاستلام'+(delivery==='home'?' + ثمن سيارة الأجرة حسب ثمن سيارة الأجرة.':'.')+driverBtn+'<br>من بعد، تقييم البائع في قسم التقييم بهذا الرمز.';
   await loadProducts();
  }catch(e){
-  result.textContent='هذه الحاجة تحجزت قبل أو وقع مشكل. اختيار حاجة أخرى أو إرسال واتساب.';
+  result.textContent='هذا الشيء محجوز من قبل أو حدثت مشكلة. يمكن اختيار شيء آخر أو التواصل عبر واتساب.';
   await loadProducts();
  }finally{btn.disabled=false;btn.textContent='الحجز الآن';}
 }
@@ -246,7 +246,7 @@ async function publish(){
  const g=id=>document.getElementById(id).value.trim();
  const res=document.getElementById('pubresult');
  const files=[...document.getElementById('sphoto').files].slice(0,10); const file=files[0];
- if(!g('sname')||!g('sphone')||!g('stitle')||!g('sprice')||!file){res.textContent='تعمير الاسم والرقم واسم الشيء والثمن، واختيار من صورة وحدة حتى 10 صور.';return;}
+ if(!g('sname')||!g('sphone')||!g('stitle')||!g('sprice')||!file){res.textContent='يجب ملء الاسم والرقم واسم الشيء والسعر، واختيار من صورة واحدة حتى 10 صور.';return;}
  const btn=document.getElementById('publish');btn.disabled=true;btn.textContent='جاري النشر...';
  try{
   const imgs=[];
@@ -262,10 +262,10 @@ async function publish(){
   const data=await r.json(); if(!r.ok) throw new Error(data.message||'publish');
   const panel=new URL('vendedora.html?t='+data.panel_token,location.href).href;
   const wa='https://wa.me/'+g('sphone').replace(/\D/g,'')+'?text='+encodeURIComponent('هذه صفحتي الخاصة في سوقنا لرؤية الحجوزات، لا أشاركها مع أي شخص: '+panel);
-  res.innerHTML='✅ تنشرت الحاجة! الرمز: <b>'+data.product_code+'</b><br>هذه الصفحة الخاصة لظهور الحجوزات، يجب حفظها وعدم مشاركتها: <a href="'+panel+'">'+panel+'</a><br><a href="'+wa+'" target="_top" style="display:inline-block;margin-top:10px;background:#25d366;color:#fff;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:bold">حفظه في واتساب</a>';
+  res.innerHTML='✅ نشر الشيء! الرمز: <b>'+data.product_code+'</b><br>هذه الصفحة الخاصة لظهور الحجوزات، يجب حفظها وعدم مشاركتها: <a href="'+panel+'">'+panel+'</a><br><a href="'+wa+'" target="_top" style="display:inline-block;margin-top:10px;background:#25d366;color:#fff;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:bold">حفظه في واتساب</a>';
   cat=g('scat'); await loadProducts();
   document.getElementById('products').scrollIntoView({behavior:'smooth'});
- }catch(e){res.textContent='ما تنشرتش. ممنوع كتابة رقم الهاتف ولا واتساب في العنوان ولا الوصف، البيع يكون داخل سوقنا. وإلا كان النشر موقفا بسبب البيع خارج سوقنا، يظهر السبب في اللوحة الخاصة.';}
+ }catch(e){res.textContent='لم ينشر. يمنع كتابة رقم الهاتف أو واتساب في العنوان أو الوصف، ويكون البيع داخل سوقنا. وإذا كان النشر موقوفا بسبب البيع خارج سوقنا، يظهر السبب في اللوحة الخاصة.';}
  finally{btn.disabled=false;btn.textContent='نشر الشيء';}
 }
 document.getElementById('publish').addEventListener('click',publish);
