@@ -43,7 +43,7 @@ async function load(){
       <p>كود الطلب: <b>${esc(o.order_code)}</b></p>
       <p>ولاية الشراء: ${esc(o.buyer_wilaya)} · ${o.delivery_type==='pickup'?'تستلمها من نقطة الاستلام':'التوصيل إلى الدار'}</p>
       <p>ثمن الحاجة نقدا: <b>${esc(o.total_alaf)} ألف دورو</b>${o.delivery_type==='home'?' + ثمن الطاكسي حسب ثمن الطاكسي':''}</p>
-      <p><span class="badge">${esc(o.status)}</span></p>${o.status==='reserved'?`<button type="button" onclick="completeOrder('${esc(o.order_code)}')" style="background:#0d5c46">✅ تباعت وقبضت الفظة</button> <button type="button" onclick="cancelOrder('${esc(o.order_code)}')" style="background:#a33">إلغاء الطلب</button><p class="note">إلا تلغاو جوج طلبات، تقييم سلبي تلقائيا. وإلا تلغاو 3 طلبات، النشر يوقف شهر ويظهر السبب.</p>`:''}
+      <p><span class="badge">${esc(o.status)}</span></p>${o.status==='reserved'?`<button type="button" onclick="completeOrder('${esc(o.order_code)}')" style="background:#0d5c46">✅ تباعت وقبضت الفظة</button> <button type="button" onclick="cancelOrder('${esc(o.order_code)}')" style="background:#a33">إلغاء الطلب</button><p class="note">إلا تلغاو اثنين طلبات، تقييم سلبي تلقائيا. وإلا تلغاو 3 طلبات، النشر يوقف شهر ويظهر السبب.</p>`:''}
       <p class="note">وضع الحاجة في كيس مكتوب عليه الكود ${esc(o.product_code)} والاسم ورقمك، وخليها في نقطة الاستلام في الولاية.</p>
     </div>`).join('');
   }catch(e){list.innerHTML='<p class="note">ما قدرنا نجيبو الطلبات. إعادة المحاولة.</p>'}
