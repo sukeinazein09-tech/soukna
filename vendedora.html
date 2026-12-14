@@ -19,7 +19,7 @@ button{background:#7a4a21;color:#fff;border:0;border-radius:12px;padding:12px 20
 <body>
 <main>
 <h1>سوقنا · لوحة البائع</h1>
-<p class="note">هنا يظهر كل طلب جديد. حفظ هذا الرابط في الهاتف وعدم مشاركته مع أحد.</p>
+<p class="note">هنا يظهر كل طلب جديد. يجب حفظ هذا الرابط في الهاتف وعدم مشاركته مع أي شخص.</p>
 <button id="refresh" type="button">تحديث</button><div id="banBanner"></div>
 <h2 style="color:#7a4a21">الرسائل والعروض 💬</h2><div id="convs"><p class="note">جاري التحميل…</p></div><h2 style="color:#7a4a21">الطلبات</h2><div id="list"><p class="note">جاري التحميل…</p></div>
 </main>
@@ -36,50 +36,50 @@ async function load(){
     const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/get_seller_orders',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:token})});
     if(!r.ok) throw new Error('bad');
     const rows=await r.json();
-    if(!rows.length){list.innerHTML='<div class="card"><p class="big">ما كاين حتى طلب جديد دابا.</p><p class="note">إلا تحجزت شي حاجة، غادي تظهر هنا.</p></div>';return}
+    if(!rows.length){list.innerHTML='<div class="card"><p class="big">لا يوجد أي طلب جديد الآن.</p><p class="note">إذا حُجز شيء، سيظهر هنا.</p></div>';return}
     list.innerHTML=rows.map(o=>`<div class="card">
-      <p class="big">تحجزت الحاجة ${esc(o.product_code)}</p>
+      <p class="big">حُجز الشيء ${esc(o.product_code)}</p>
       <p>${esc(o.product_name)} — ${esc(o.price_alaf)} ألف دورو</p>
-      <p>كود الطلب: <b>${esc(o.order_code)}</b></p>
-      <p>ولاية الشراء: ${esc(o.buyer_wilaya)} · ${o.delivery_type==='pickup'?'تستلمها من نقطة الاستلام':'التوصيل إلى الدار'}</p>
-      <p>ثمن الحاجة نقدا: <b>${esc(o.total_alaf)} ألف دورو</b>${o.delivery_type==='home'?' + ثمن الطاكسي حسب ثمن الطاكسي':''}</p>
-      <p><span class="badge">${esc(o.status)}</span></p>${o.status==='reserved'?`<button type="button" onclick="completeOrder('${esc(o.order_code)}')" style="background:#0d5c46">✅ ابتاعت وقبضت الفظة</button> <button type="button" onclick="cancelOrder('${esc(o.order_code)}')" style="background:#a33">إلغاء الطلب</button><p class="note">إلا تلغاو اثنين طلبات، تقييم سلبي تلقائيا. وإلا تلغاو 3 طلبات، النشر يوقف شهر ويظهر السبب.</p>`:''}
-      <p class="note">وضع الحاجة في كيس مكتوب عليه الكود ${esc(o.product_code)} والاسم ورقمك، وخليها في نقطة الاستلام في الولاية.</p>
+      <p>رمز الطلب: <b>${esc(o.order_code)}</b></p>
+      <p>ولاية الشراء: ${esc(o.buyer_wilaya)} · ${o.delivery_type==='pickup'?'الاستلام من نقطة الاستلام':'التوصيل إلى المنزل'}</p>
+      <p>سعر الشيء نقدا: <b>${esc(o.total_alaf)} ألف دورو</b>${o.delivery_type==='home'?' + ثمن سيارة الأجرة حسب ثمن سيارة الأجرة':''}</p>
+      <p><span class="badge">${esc(o.status)}</span></p>${o.status==='reserved'?`<button type="button" onclick="completeOrder('${esc(o.order_code)}')" style="background:#0d5c46">✅ تم البيع واستلام المال</button> <button type="button" onclick="cancelOrder('${esc(o.order_code)}')" style="background:#a33">إلغاء الطلب</button><p class="note">إذا أُلغي طلبان، تقييم سلبي تلقائيا. وإذا أُلغيت 3 طلبات، يتوقف النشر شهرا ويظهر السبب.</p>`:''}
+      <p class="note">وضع الشيء في كيس مكتوب عليه الرمز ${esc(o.product_code)} والاسم ورقم الهاتف، وتركه في نقطة الاستلام في الولاية.</p>
     </div>`).join('');
-  }catch(e){list.innerHTML='<p class="note">ما قدرنا نجيبو الطلبات. إعادة المحاولة.</p>'}
+  }catch(e){list.innerHTML='<p class="note">تعذر جلب الطلبات. إعادة المحاولة.</p>'}
 }
 async function cancelOrder(code){
- if(!confirm('تأكيد إلغاء هاد الطلب؟')) return;
+ if(!confirm('تأكيد إلغاء هذا الطلب؟')) return;
  try{const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/seller_cancel_order',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:token,p_order_code:code})});
- if(!r.ok) throw new Error('cancel'); const d=await r.json(); alert(d.banned?'⛔ النشر موقف شهر. السبب: تكرار النشر والإلغاء 3 مرات.':'تلغى الطلب. عدد الإلغاءات: '+d.cancellations+' من 3'); load();}
+ if(!r.ok) throw new Error('cancel'); const d=await r.json(); alert(d.banned?'⛔ النشر موقوف شهرا. السبب: تكرار النشر والإلغاء 3 مرات.':'تلغى الطلب. عدد الإلغاءات: '+d.cancellations+' من 3'); load();}
  catch(e){alert('ما قدرنا نلغيو الطلب. إعادة المحاولة.');}
 }
-async function completeOrder(code){if(!confirm('تأكيد أن الحاجة ابتاعت والفظة تقبضت نقدا؟'))return;try{const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/seller_complete_order',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:token,p_order_code:code})});if(!r.ok)throw new Error('complete');alert('✅ تسجلت البيعة. عمولة سوقنا تتخلص من الفظة.');load();}catch(e){alert('ما تمشاتش. إعادة المحاولة.')}}
+async function completeOrder(code){if(!confirm('تأكيد أن الحاجة بيعت والمال تقبضت نقدا؟'))return;try{const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/seller_complete_order',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:token,p_order_code:code})});if(!r.ok)throw new Error('complete');alert('✅ تسجلت البيعة. عمولة سوقنا تتخلص من المال.');load();}catch(e){alert('ما تمشاتش. إعادة المحاولة.')}}
 async function rpc(name,body){const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw new Error(d.message||name);return d;}
 async function loadConvs(){
  const box=document.getElementById('convs'); if(!token){box.innerHTML='';return}
  try{const rows=await rpc('get_seller_conversations',{p_token:token});
-  if(!rows.length){box.innerHTML='<div class="card"><p class="note">ما كاينة حتى رسالة ولا عرض دابا.</p></div>';return}
+  if(!rows.length){box.innerHTML='<div class="card"><p class="note">لا توجد أي رسالة أو عرض الآن.</p></div>';return}
   box.innerHTML=rows.map(c=>`<div class="card">
    <p class="big">${esc(c.product_name)} (${esc(c.product_code)})</p>
    <p>الثمن: ${esc(c.price_alaf)} ألف دورو${c.offer_price_alaf?` · العرض: <b>${esc(c.offer_price_alaf)} ألف دورو</b>`:''}</p>
-   <p>جهة الشراء: ${esc(c.buyer_name)} · ${esc(c.buyer_wilaya)} · <span class="badge">${c.status==='accepted'?'تقبل العرض '+esc(c.order_code):c.status==='rejected'?'ترفض العرض':'يستنى الجواب'}</span></p>
+   <p>جهة الشراء: ${esc(c.buyer_name)} · ${esc(c.buyer_wilaya)} · <span class="badge">${c.status==='accepted'?'قُبل العرض '+esc(c.order_code):c.status==='rejected'?'رُفض العرض':'في انتظار الجواب'}</span></p>
    ${c.messages.map(m=>`<p style="background:${m.sender==='buyer'?'#dcf5e3':'#f3e5c8'};border-radius:12px;padding:10px"><b>${m.sender==='buyer'?'جهة الشراء':'أنت'}:</b> ${esc(m.body)}</p>`).join('')}
    <textarea id="reply-${c.id}" rows="2" style="width:100%;padding:11px;border:1px solid #d9c3b2;border-radius:12px;font:inherit;box-sizing:border-box" placeholder="كتابة الجواب..."></textarea>
    <button type="button" onclick="replyConv('${c.id}')">إرسال الجواب</button>
-   ${c.status==='open'&&c.offer_price_alaf?`<button type="button" style="background:#0d5c46" onclick="decideOffer('${c.id}',true)">✅ قبول العرض</button> <button type="button" style="background:#a33" onclick="decideOffer('${c.id}',false)">رفض العرض</button><p class="note">إلا تقبل العرض، الحاجة تتحجز بثمن العرض والخلاص نقدا عند الاستلام من نقطة سوقنا.</p>`:''}
+   ${c.status==='open'&&c.offer_price_alaf?`<button type="button" style="background:#0d5c46" onclick="decideOffer('${c.id}',true)">✅ قبول العرض</button> <button type="button" style="background:#a33" onclick="decideOffer('${c.id}',false)">رفض العرض</button><p class="note">إلا قُبل العرض، الحاجة تتحجز بثمن العرض والدفع نقدا عند الاستلام من نقطة سوقنا.</p>`:''}
   </div>`).join('');
- }catch(e){box.innerHTML='<p class="note">ما قدرنا نجيبو الرسائل.</p>'}
+ }catch(e){box.innerHTML='<p class="note">تعذر جلب الرسائل.</p>'}
 }
 async function replyConv(id){const body=document.getElementById('reply-'+id).value.trim();if(!body)return;
  try{await rpc('seller_reply',{p_token:token,p_conversation_id:id,p_body:body});loadConvs();}catch(e){alert('ما مشاش الجواب.')}}
 async function decideOffer(id,accept){if(!confirm(accept?'تأكيد قبول العرض؟ الحاجة تتحجز بثمن العرض.':'تأكيد رفض العرض؟'))return;
  try{const d=await rpc('seller_decide_offer',{p_token:token,p_conversation_id:id,p_accept:accept});
- alert(d.status==='accepted'?'تقبل العرض! كود الطلب: '+d.order_code:'ترفض العرض.');loadConvs();load();}
+ alert(d.status==='accepted'?'قُبل العرض! رمز الطلب: '+d.order_code:'رُفض العرض.');loadConvs();load();}
  catch(e){alert('ما تمشاتش. ممنوع إرسال رقم الهاتف ولا واتساب، الكلام يكون داخل سوقنا.')}}
-document.getElementById('refresh').addEventListener('click',()=>{async function loadBan(){try{const d=await rpc('get_seller_ban',{p_token:token});if(d)document.getElementById('banBanner').innerHTML=d.banned?'<div class="card" style="background:#fde8e8;border-color:#e5a3a3"><p class="big">⛔ النشر موقف شهر</p><p>السبب: '+esc(d.reason)+'</p><p>حتى: '+esc(String(d.banned_until).slice(0,10))+'</p></div>':'<div class="card" style="background:#fff3d6;border-color:#e5c98a"><p class="big">⚠️ تنبيه '+esc(d.strikes)+' من 3</p><p>السبب: البيع خارج سوقنا. عند البيع الثالث خارج سوقنا، النشر يوقف شهر.</p></div>';}catch(e){}}
+document.getElementById('refresh').addEventListener('click',()=>{async function loadBan(){try{const d=await rpc('get_seller_ban',{p_token:token});if(d)document.getElementById('banBanner').innerHTML=d.banned?'<div class="card" style="background:#fde8e8;border-color:#e5a3a3"><p class="big">⛔ النشر موقوف شهرا</p><p>السبب: '+esc(d.reason)+'</p><p>حتى: '+esc(String(d.banned_until).slice(0,10))+'</p></div>':'<div class="card" style="background:#fff3d6;border-color:#e5c98a"><p class="big">⚠️ تنبيه '+esc(d.strikes)+' من 3</p><p>السبب: البيع خارج سوقنا. عند البيع الثالث خارج سوقنا، يتوقف النشر شهرا.</p></div>';}catch(e){}}
 load();loadConvs();loadBan();});
-async function loadBan(){try{const d=await rpc('get_seller_ban',{p_token:token});if(d)document.getElementById('banBanner').innerHTML=d.banned?'<div class="card" style="background:#fde8e8;border-color:#e5a3a3"><p class="big">⛔ النشر موقف شهر</p><p>السبب: '+esc(d.reason)+'</p><p>حتى: '+esc(String(d.banned_until).slice(0,10))+'</p></div>':'<div class="card" style="background:#fff3d6;border-color:#e5c98a"><p class="big">⚠️ تنبيه '+esc(d.strikes)+' من 3</p><p>السبب: البيع خارج سوقنا. عند البيع الثالث خارج سوقنا، النشر يوقف شهر.</p></div>';}catch(e){}}
+async function loadBan(){try{const d=await rpc('get_seller_ban',{p_token:token});if(d)document.getElementById('banBanner').innerHTML=d.banned?'<div class="card" style="background:#fde8e8;border-color:#e5a3a3"><p class="big">⛔ النشر موقوف شهرا</p><p>السبب: '+esc(d.reason)+'</p><p>حتى: '+esc(String(d.banned_until).slice(0,10))+'</p></div>':'<div class="card" style="background:#fff3d6;border-color:#e5c98a"><p class="big">⚠️ تنبيه '+esc(d.strikes)+' من 3</p><p>السبب: البيع خارج سوقنا. عند البيع الثالث خارج سوقنا، يتوقف النشر شهرا.</p></div>';}catch(e){}}
 load();loadConvs();loadBan();
 </script>
 </body>

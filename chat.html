@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex,nofollow"><title>سوقنا · الرسائل مع البائع</title>
 <style>body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#faf6ef;color:#3d2c1e;margin:0;padding:20px}main{max-width:640px;margin:auto}h1{color:#0d5c46;font-size:26px}.card{background:#fff;border:1px solid #e8dcc8;border-radius:16px;padding:16px;margin:14px 0}.msg{border-radius:14px;padding:12px 14px;margin:10px 0;max-width:85%}.buyer{background:#dcf5e3;margin-left:auto}.seller{background:#f3e5c8}.note{color:#7a6a55}textarea{width:100%;padding:13px;border:1px solid #d9c3b2;border-radius:12px;font:inherit;box-sizing:border-box}button{background:#0d5c46;color:#fff;border:0;border-radius:12px;padding:13px 20px;font-size:17px;cursor:pointer;width:100%;margin-top:10px}</style></head>
 <body><main><h1>سوقنا · الرسائل مع البائع 💬</h1>
-<p class="note">حفظ هذا الرابط في الهاتف وعدم مشاركته، هنا يوصل جواب البائع على العرض ولا السؤال.</p>
+<p class="note">يجب حفظ هذا الرابط في الهاتف وعدم مشاركته، هنا يصل جواب البائع على العرض أو السؤال.</p>
 <div id="box"><p class="note">جاري التحميل…</p></div>
 <textarea id="body" rows="3" placeholder="كتابة رسالة للبائع..."></textarea>
 <button id="send" type="button">إرسال الرسالة</button>
@@ -20,9 +20,9 @@ async function load(){
  try{const d=await rpc('get_conversation',{p_token:token});
   box.innerHTML=`<div class="card"><p><b>${esc(d.product_name)}</b> (${esc(d.product_code)})</p>
   <p>الثمن: ${esc(d.price_alaf)} ألف دورو${d.offer_price_alaf?` · العرض: <b>${esc(d.offer_price_alaf)} ألف دورو</b>`:''}</p>
-  <p>${d.status==='accepted'?`✅ تقبل عرضك! كود الطلب: <b>${esc(d.order_code)}</b> — الاستلام من نقطة سوقنا والخلاص نقدا.`:d.status==='rejected'?'ما تقبلش العرض. يمكن عرض ثمن آخر من الصفحة.':'⏳ العرض/الرسالة عند البائع، الجواب يظهر هنا.'}</p></div>`
+  <p>${d.status==='accepted'?`✅ قُبل العرض! رمز الطلب: <b>${esc(d.order_code)}</b> — الاستلام من نقطة سوقنا والدفع نقدا.`:d.status==='rejected'?'ما تقبلش العرض. يمكن عرض ثمن آخر من الصفحة.':'⏳ العرض/الرسالة عند البائع، الجواب يظهر هنا.'}</p></div>`
   +d.messages.map(m=>`<div class="msg ${m.sender}"><b>${m.sender==='buyer'?'أنت':'البائع'}:</b> ${esc(m.body)}</div>`).join('');
- }catch(e){box.innerHTML='<p class="note">ما قدرنا نجيبو الرسائل. إعادة التحديث.</p>'}
+ }catch(e){box.innerHTML='<p class="note">تعذر جلب الرسائل. إعادة التحديث.</p>'}
 }
 document.getElementById('send').addEventListener('click',async()=>{
  const body=document.getElementById('body').value.trim(); if(!body)return;
