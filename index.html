@@ -40,7 +40,7 @@ nav{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid 
 nav a{color:#26332e;text-decoration:none;text-align:center;font-weight:700;font-size:14px}
 nav .plus{display:block;background:#0d5c46;color:#fff;width:46px;height:46px;line-height:46px;border-radius:50%;font-size:28px;margin:-24px auto 2px}
 @media(max-width:560px){.hero h1{font-size:23px}.hero p{font-size:13px}}</style>
-</head>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#5b3a1e"><link rel="apple-touch-icon" href="img/icon-192.png"></head>
 <body>
 <div class="top"><div><div class="logo">سوقنا</div><div class="place">العيون · السمارة · الداخلة · بوجدور · أوسرد · الرابوني · تندوف</div></div><div class="badge">جديد</div></div>
 <main id="home">
@@ -288,5 +288,5 @@ document.getElementById('sendreview').addEventListener('click',sendReview);
 document.getElementById('sendoffer').addEventListener('click',sendOffer);
 loadProducts();
 </script>
-</body>
+<button id="installBtn" style="display:none;position:fixed;bottom:84px;inset-inline:16px;z-index:99;padding:14px;border:0;border-radius:14px;background:#5b3a1e;color:#fff8eb;font-size:18px">📲 ثبّت سوقنا على هاتفك</button><script>let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;installBtn.style.display='block'});installBtn.onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;installBtn.style.display='none'}};if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script></body>
 </html>
