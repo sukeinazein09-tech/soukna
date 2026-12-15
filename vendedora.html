@@ -51,8 +51,8 @@ async function load(){
 async function cancelOrder(code){
  if(!confirm('تأكيد إلغاء هذا الطلب؟')) return;
  try{const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/seller_cancel_order',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:token,p_order_code:code})});
- if(!r.ok) throw new Error('cancel'); const d=await r.json(); alert(d.banned?'⛔ النشر موقوف شهرا. السبب: تكرار النشر والإلغاء 3 مرات.':'تلغى الطلب. عدد الإلغاءات: '+d.cancellations+' من 3'); load();}
- catch(e){alert('ما قدرنا نلغيو الطلب. إعادة المحاولة.');}
+ if(!r.ok) throw new Error('cancel'); const d=await r.json(); alert(d.banned?'⛔ النشر موقوف شهرا. السبب: تكرار النشر والإلغاء 3 مرات.':'أُلغي الطلب. عدد الإلغاءات: '+d.cancellations+' من 3'); load();}
+ catch(e){alert('تعذر إلغاء الطلب. إعادة المحاولة.');}
 }
 async function completeOrder(code){if(!confirm('تأكيد أن الشيء بيع وأن المال استلم نقدا؟'))return;try{const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/seller_complete_order',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:token,p_order_code:code})});if(!r.ok)throw new Error('complete');alert('✅ سجلت عملية البيع. تخصم عمولة سوقنا من المال.');load();}catch(e){alert('لم يتم الأمر. إعادة المحاولة.')}}
 async function rpc(name,body){const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw new Error(d.message||name);return d;}
@@ -67,13 +67,13 @@ async function loadConvs(){
    ${c.messages.map(m=>`<p style="background:${m.sender==='buyer'?'#dcf5e3':'#f3e5c8'};border-radius:12px;padding:10px"><b>${m.sender==='buyer'?'جهة الشراء':'أنت'}:</b> ${esc(m.body)}</p>`).join('')}
    <textarea id="reply-${c.id}" rows="2" style="width:100%;padding:11px;border:1px solid #d9c3b2;border-radius:12px;font:inherit;box-sizing:border-box" placeholder="كتابة الجواب..."></textarea>
    <button type="button" onclick="replyConv('${c.id}')">إرسال الجواب</button>
-   ${c.status==='open'&&c.offer_price_alaf?`<button type="button" style="background:#0d5c46" onclick="decideOffer('${c.id}',true)">✅ قبول العرض</button> <button type="button" style="background:#a33" onclick="decideOffer('${c.id}',false)">رفض العرض</button><p class="note">إلا قُبل العرض، الحاجة تتحجز بثمن العرض والدفع نقدا عند الاستلام من نقطة سوقنا.</p>`:''}
+   ${c.status==='open'&&c.offer_price_alaf?`<button type="button" style="background:#0d5c46" onclick="decideOffer('${c.id}',true)">✅ قبول العرض</button> <button type="button" style="background:#a33" onclick="decideOffer('${c.id}',false)">رفض العرض</button><p class="note">إذا قُبل العرض، يُحجز الشيء بثمن العرض والدفع نقدا عند الاستلام من نقطة سوقنا.</p>`:''}
   </div>`).join('');
  }catch(e){box.innerHTML='<p class="note">تعذر جلب الرسائل.</p>'}
 }
 async function replyConv(id){const body=document.getElementById('reply-'+id).value.trim();if(!body)return;
- try{await rpc('seller_reply',{p_token:token,p_conversation_id:id,p_body:body});loadConvs();}catch(e){alert('ما مشاش الجواب.')}}
-async function decideOffer(id,accept){if(!confirm(accept?'تأكيد قبول العرض؟ الحاجة تتحجز بثمن العرض.':'تأكيد رفض العرض؟'))return;
+ try{await rpc('seller_reply',{p_token:token,p_conversation_id:id,p_body:body});loadConvs();}catch(e){alert('لم يرسل الجواب. إعادة المحاولة.')}}
+async function decideOffer(id,accept){if(!confirm(accept?'تأكيد قبول العرض؟ يُحجز الشيء بثمن العرض.':'تأكيد رفض العرض؟'))return;
  try{const d=await rpc('seller_decide_offer',{p_token:token,p_conversation_id:id,p_accept:accept});
  alert(d.status==='accepted'?'قُبل العرض! رمز الطلب: '+d.order_code:'رُفض العرض.');loadConvs();load();}
  catch(e){alert('لم ترسل. يمنع إرسال رقم الهاتف أو واتساب، ويكون التواصل داخل سوقنا.')}}

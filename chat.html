@@ -27,7 +27,7 @@ async function load(){
 document.getElementById('send').addEventListener('click',async()=>{
  const body=document.getElementById('body').value.trim(); if(!body)return;
  try{await rpc('send_buyer_message',{p_token:token,p_body:body});document.getElementById('body').value='';load();}
- catch(e){alert('ما مشاتش الرسالة. إعادة المحاولة.')}
+ catch(e){alert('لم ترسل الرسالة. إعادة المحاولة.')}
 });
 document.getElementById('refresh').addEventListener('click',load);
 load();

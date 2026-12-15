@@ -155,7 +155,7 @@ function render(){
  document.getElementById('products').innerHTML=list.length?list.map(({p,i})=>`
  <article class="card"><div style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory">${(p.imgs||[p.img]).map(u=>`<img src="${u}" alt="${p.name}" style="min-width:100%;scroll-snap-align:start">`).join('')}</div><div class="pad">
  <div class="code">${p.code} · ${p.wilaya}</div><h3>${p.name}</h3><p>${p.state}</p>
- ${p.is_bundle?`<p class="note" style="font-weight:900;color:#b33a2b">📦 مجموعة: ${p.bundle_items} أشياء معا${p.bundle_discount_percent?` · خصم ${p.bundle_discount_percent}%`:''}</p>`:''}<p class="price">${p.is_bundle&&p.bundle_discount_percent?`<span style="text-decoration:line-through;color:#999;font-size:16px">${fmt(Math.round(p.price/(1-p.bundle_discount_percent/100)))}</span> `:''}${fmt(p.price)}</p>${p.is_bundle?`<p class="note">تباع المجموعة كاملة، تقريبا ${Math.round(p.price/p.bundle_items)} ألف دورو للحاجة</p>`:''}${p.rcount?`<p class="note">⭐ ${p.rating} (${p.rcount} تقييم) <a href="#reviews" onclick="showReviews(\'${p.seller_key}\')">التقييمات</a></p>`:'<p class="note">⭐ لا يوجد أي تقييم حتى الآن</p>'}${(p.imgs&&p.imgs.length>1)?`<p class="note">📷 ${p.imgs.length} صور — سحب الصورة</p>`:''}
+ ${p.is_bundle?`<p class="note" style="font-weight:900;color:#b33a2b">📦 مجموعة: ${p.bundle_items} أشياء معا${p.bundle_discount_percent?` · خصم ${p.bundle_discount_percent}%`:''}</p>`:''}<p class="price">${p.is_bundle&&p.bundle_discount_percent?`<span style="text-decoration:line-through;color:#999;font-size:16px">${fmt(Math.round(p.price/(1-p.bundle_discount_percent/100)))}</span> `:''}${fmt(p.price)}</p>${p.is_bundle?`<p class="note">تباع المجموعة كاملة، تقريبا ${Math.round(p.price/p.bundle_items)} ألف دورو للشيء</p>`:''}${p.rcount?`<p class="note">⭐ ${p.rating} (${p.rcount} تقييم) <a href="#reviews" onclick="showReviews(\'${p.seller_key}\')">التقييمات</a></p>`:'<p class="note">⭐ لا يوجد أي تقييم حتى الآن</p>'}${(p.imgs&&p.imgs.length>1)?`<p class="note">📷 ${p.imgs.length} صور — سحب الصورة</p>`:''}
  ${p.status==='available'?`<button class="buy" onclick="choose(${i})">حجز هذا</button><button class="buy" style="background:#fff;color:#0d5c46;border:2px solid #0d5c46;margin-top:8px" onclick="chooseOffer(${i})">💬 سؤال البائع / عرض سعر</button><button class="ghost" onclick="reportProduct('${p.code}')">🚩 إبلاغ</button>`:`<button class="buy" disabled style="background:#ddd;color:#666">${p.status==='blocked'?'موقوفة':'محجوزة'}</button>`}
  </div></article>`).join(''):'<div class="empty">لا يوجد شيء في هذه الفئة الآن. قريبا إن شاء الله.</div>';
  const first=products.find(p=>p.status==='available');
@@ -190,7 +190,7 @@ function update(){
  else if(!sameWilaya) homeRadio.checked=true;
  const t=transport(), total=Number(selected.price)+t;
  const home=document.querySelector('input[name=delivery]:checked').value==='home';
- document.getElementById('chosen').textContent='الحاجة المختارة: '+selected.name+' ('+selected.code+') — '+selected.state;
+ document.getElementById('chosen').textContent='الشيء المختار: '+selected.name+' ('+selected.code+') — '+selected.state;
  document.getElementById('pickupLabel').textContent=dajla?'الداخلة لا يوجد فيها توصيل: يترك الشيء في الرابوني والاستلام من الرابوني':!sameWilaya?'الاستلام المجاني غير ممكن من ولاية أخرى، التوصيل إلى المنزل':selected.wilaya==='العيون'?'الاستلام من محل اقزومال، العيون الگلتة على الشارع الرسمي — مجانا':selected.wilaya==='السمارة'?'الاستلام من نقطة سوقنا: السمارة تفاريتي حي 4 قرب الادارة — مجانا':'الاستلام من نقطة سوقنا في '+selected.wilaya+' — مجانا';
  document.getElementById('total').textContent='ثمن الشيء: '+fmt(total)+(home?' + ثمن سيارة الأجرة عند الاستلام (حسب سيارة أجرة '+(sameWilaya?'داخل الولاية':'بين الولايات')+')':'');
 }
@@ -282,7 +282,7 @@ async function sendReview(){
  if(!body.p_order_code||!body.p_buyer_phone){res.textContent='كتابة رمز الطلب ورقم الهاتف.';return;}
  try{const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/submit_seller_review',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
  if(!r.ok) throw new Error('review'); res.textContent='✅ شكرا! تنشر التقييم.'; loadProducts();}
- catch(e){res.textContent='ما مشاش التقييم. التأكد من رمز الطلب ورقم الهاتف.';}
+ catch(e){res.textContent='لم يرسل التقييم. يجب التأكد من رمز الطلب ورقم الهاتف.';}
 }
 document.getElementById('sendreview').addEventListener('click',sendReview);
 document.getElementById('sendoffer').addEventListener('click',sendOffer);
