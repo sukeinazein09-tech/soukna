@@ -191,7 +191,7 @@ function update(){
  const t=transport(), total=Number(selected.price)+t;
  const home=document.querySelector('input[name=delivery]:checked').value==='home';
  document.getElementById('chosen').textContent='الشيء المختار: '+selected.name+' ('+selected.code+') — '+selected.state;
- document.getElementById('pickupLabel').textContent=dajla?'الداخلة لا يوجد فيها توصيل: يترك الشيء في الرابوني والاستلام من الرابوني':!sameWilaya?'الاستلام المجاني غير ممكن من ولاية أخرى، التوصيل إلى المنزل':selected.wilaya==='العيون'?'الاستلام من محل اقزومال، العيون الگلتة على الشارع الرسمي — مجانا':selected.wilaya==='السمارة'?'الاستلام من نقطة سوقنا: السمارة تفاريتي حي 4 قرب الادارة — مجانا':'الاستلام من نقطة سوقنا في '+selected.wilaya+' — مجانا';
+ document.getElementById('pickupLabel').textContent=dajla?'الداخلة لا يوجد فيها توصيل: يترك الشيء في الرابوني والاستلام من الرابوني':!sameWilaya?'الاستلام المجاني غير ممكن من ولاية أخرى، التوصيل إلى المنزل':selected.wilaya==='العيون'?'الاستلام من محل اقزومال، العيون الگلتة على الشارع الرسمي — مجانا':selected.wilaya==='السمارة'?'الاستلام من نقطة سوقنا: السمارة تفاريتي حي 4 قرب الادارة — مجانا':selected.wilaya==='بوجدور'?'الاستلام من Oumeima Kids، بوجدور لمسيد حي 1 — مجانا':'الاستلام من نقطة سوقنا في '+selected.wilaya+' — مجانا';
  document.getElementById('total').textContent='ثمن الشيء: '+fmt(total)+(home?' + ثمن سيارة الأجرة عند الاستلام (حسب سيارة أجرة '+(sameWilaya?'داخل الولاية':'بين الولايات')+')':'');
 }
 async function loadProducts(){
